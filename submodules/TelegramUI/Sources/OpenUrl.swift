@@ -356,7 +356,24 @@ private func makeTelegramUrl(_ path: String, queryItems: [URLQueryItem] = []) ->
     return appendQueryItems(to: "https://t.me\(path)", items: queryItems)
 }
 
+/// Rudy: rudy:// is the app's own URL scheme, an alias of tg://. Every rudy: link becomes the matching tg: link and
+/// the tg:// code handles it (rudy://resolve?domain=x is tg://resolve?domain=x).
+func rudyToTgUrl(_ url: String) -> String {
+    if url.count >= 5, url.prefix(5).lowercased() == "rudy:" {
+        return "tg:" + String(url.dropFirst(5))
+    }
+    return url
+}
+
+func rudyToTgUrl(_ url: URL) -> URL {
+    if url.scheme?.lowercased() == "rudy", let converted = URL(string: rudyToTgUrl(url.absoluteString)) {
+        return converted
+    }
+    return url
+}
+
 func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, url: String, forceExternal: Bool, presentationData: PresentationData, navigationController: NavigationController?, dismissInput: @escaping () -> Void) {
+    let url = rudyToTgUrl(url)
     // A login part hides the host a link opens (see `externalUrlWithLoginPart`). Every external link leaves through
     // here, whoever opens it, so here it is confirmed, unless a prompt that showed the real host was just accepted.
     if let loginPartUrl = externalUrlWithLoginPart(url), !consumeLoginPartConfirmation(loginPartUrl) {

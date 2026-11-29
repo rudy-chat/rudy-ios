@@ -27,7 +27,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    # the project builds against the iOS 27.1 SDK (versions.json: Xcode 27.1); GitHub's Xcode 27 image has it, macos-26
+    # tops out at Xcode 26.6 and fails on iOS 27 APIs such as UIView.reservedRegions
+    runs-on: xcode-27
     timeout-minutes: 360
     env:
       CONFIGURATION: ${{ inputs.configuration || 'release_arm64' }}
@@ -50,8 +52,13 @@ jobs:
           if [ -d "/Applications/Xcode_$WANTED.app" ]; then
             XCODE="/Applications/Xcode_$WANTED.app"
           else
-            # the newest installed Xcode; Make.py is told to accept it (--overrideXcodeVersion)
-            XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+            # the newest installed Xcode of the same major version; Make.py is told to accept it (--overrideXcodeVersion)
+            MAJOR=${WANTED%%.*}
+            XCODE=$(ls -d /Applications/Xcode_${MAJOR}*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+            if [ -z "$XCODE" ]; then
+              echo "::error::No Xcode $MAJOR on this runner; the iOS $MAJOR SDK is needed to build"
+              exit 1
+            fi
             echo "::warning::Xcode $WANTED is not installed on this runner, using $XCODE"
           fi
           sudo xcode-select -s "$XCODE/Contents/Developer"

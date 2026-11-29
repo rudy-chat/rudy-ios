@@ -133,7 +133,7 @@ final class EngineParagraphRhythmTests: XCTestCase {
     /// no-op" is a recorded measurement rather than an oversight.
     func test_aTrailingInlineButtonInflatesTheLineSoItKeepsItsBand() {
         var button = CharacterAttributes()
-        button.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://t.me"))
+        button.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))
         let plain = rhythmProbe([TextRun(text: "Hi")], formulaHeight: 14)
         let pill = rhythmProbe([TextRun(text: "Hi"), TextRun(text: "\u{FFFC}", attributes: button)],
                                formulaHeight: 14)

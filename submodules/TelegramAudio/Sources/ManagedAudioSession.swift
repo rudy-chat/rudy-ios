@@ -59,7 +59,7 @@ public enum ManagedAudioSessionType: Equatable {
     /// off the session mixes with other apps' audio instead of interrupting it, the same mapping the
     /// round-video recorder (`VideoMessageCameraScreen`) and the legacy camera bridge
     /// (`TelegramInitializeLegacyComponents`) apply; the story camera and media editor always mix
-    /// (bugs.telegram.org/c/24902).
+    /// (bugs.rudy.chat/c/24902).
     public static func voiceMessageRecording(beginWithTone: Bool, pauseMusicOnRecording: Bool) -> ManagedAudioSessionType {
         return .record(speaker: beginWithTone, video: false, withOthers: !pauseMusicOnRecording)
     }

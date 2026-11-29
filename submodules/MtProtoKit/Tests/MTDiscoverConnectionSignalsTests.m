@@ -11,7 +11,7 @@
 
 // Scheme discovery used to re-probe every datacenter address every second, through the
 // proxy, for as long as nothing answered. Through an unreachable proxy that never ends, and
-// every probe opened a connection (bugs.telegram.org/c/64534). These pin the two changes:
+// every probe opened a connection (bugs.rudy.chat/c/64534). These pin the two changes:
 // the retry cadence backs off, and under a proxy the probe list is cut down to what can
 // actually tell one outcome from another.
 

@@ -10,7 +10,7 @@ final class AvatarGalleryUserEntriesTests: XCTestCase {
     private let b = makePhoto(id: 102)
     private let c = makePhoto(id: 103)
 
-    // bugs.telegram.org/c/15276: after "Set as Main Photo" on the second photo the server still
+    // bugs.rudy.chat/c/15276: after "Set as Main Photo" on the second photo the server still
     // lists [A, B, C] while the current photo is B. The first slot showed B under A's id and A was
     // gone from the gallery.
     func testOlderPhotoMadeMainIsShownFirstAndOnce() {

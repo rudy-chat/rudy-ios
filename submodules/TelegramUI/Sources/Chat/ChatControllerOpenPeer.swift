@@ -175,7 +175,7 @@ extension ChatControllerImpl {
                 // Same chat, but this controller shows a thread of it (a forum topic or a comment
                 // thread). A `switch_inline_query_current_chat` button must fill THIS composer;
                 // navigating to `.peer(forum)` instead lands in the topic list and stores the draft
-                // at forum level, where only "View as Messages" shows it (bugs.telegram.org/c/23654).
+                // at forum level, where only "View as Messages" shows it (bugs.rudy.chat/c/23654).
                 self.fillComposer(with: textInputState)
             } else {
                 if let peer = peer {

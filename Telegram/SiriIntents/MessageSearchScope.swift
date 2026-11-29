@@ -9,7 +9,7 @@ import TelegramCore
 /// tap-to-read) carries the delivered notification's request identifier in
 /// `notificationIdentifiers` and means only the message behind that notification; answering
 /// it with the unread backlog made Siri re-read every earlier message on each new one
-/// (bugs.telegram.org/c/6940).
+/// (bugs.rudy.chat/c/6940).
 enum MessageSearchScope: Equatable {
     /// Only the messages the named delivered notifications stand for.
     case notifications([String])

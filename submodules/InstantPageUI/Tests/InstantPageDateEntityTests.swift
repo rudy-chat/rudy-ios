@@ -80,11 +80,11 @@ final class InstantPageDateEntityTests: XCTestCase {
     /// A date inside a link keeps the link's own destination — pushing `.link(false)` for the colour
     /// must not shadow the enclosing URL attribute.
     func test_dateInsideALink_keepsTheUrl() {
-        let url = InstantPageUrlItem(url: "https://telegram.org", webpageId: nil)
+        let url = InstantPageUrlItem(url: "https://rudy.chat", webpageId: nil)
         let string = attributedStringForRichText(self.dateText, styleStack: self.stack(), url: url,
                                                  formatDate: self.format)
         let attributes = string.attributes(at: 0, effectiveRange: nil)
         XCTAssertEqual((attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] as? InstantPageUrlItem)?.url,
-                       "https://telegram.org")
+                       "https://rudy.chat")
     }
 }

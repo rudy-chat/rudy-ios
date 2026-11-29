@@ -25,7 +25,7 @@ final class InlineButtonInCodeTests: XCTestCase {
         editor.canvas.selectedTextRange = DocumentTextRange(end, end)
     }
 
-    private let button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://telegram.org"))
+    private let button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))
 
     func test_anInlineButtonInACodeBlockIsTypedAsItsLabel() {
         let editor = editor([.code(CodeBlock(id: BlockID("c"), language: "swift", runs: [TextRun(text: "let x")]))])

@@ -9,7 +9,7 @@ import EditableTokenListNode
 final class EditableTokenListPeerAliasTests: XCTestCase {
     private let accountPeer = makeUser(id: 1)
 
-    // bugs.telegram.org/c/65867: picking Saved Messages for a folder showed a token titled
+    // bugs.rudy.chat/c/65867: picking Saved Messages for a folder showed a token titled
     // "Saved Messages" with the account's own profile photo.
     func testAccountPeerIsSavedMessages() {
         let alias = EditableTokenListPeerAlias(peer: .user(self.accountPeer), accountPeerId: self.accountPeer.id)

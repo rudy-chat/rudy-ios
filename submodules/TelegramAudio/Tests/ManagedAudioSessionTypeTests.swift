@@ -2,7 +2,7 @@ import XCTest
 import TelegramAudio
 
 /// The session type a voice-message recording asks for is derived from the Data & Storage
-/// "Pause Music While Recording" toggle (bugs.telegram.org/c/24902). Whether the resulting
+/// "Pause Music While Recording" toggle (bugs.rudy.chat/c/24902). Whether the resulting
 /// session mixes with other apps' audio is decided entirely by `withOthers`.
 final class ManagedAudioSessionTypeTests: XCTestCase {
     func testVoiceMessageRecordingPausesOtherAudioWhenToggleIsOn() {

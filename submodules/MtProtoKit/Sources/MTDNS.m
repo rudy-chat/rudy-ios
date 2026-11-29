@@ -240,7 +240,7 @@
     // header. That endpoint answers 404 today (verified 2026-09), the status code was
     // never checked, and only successes were cached - so every connection through a
     // hostname proxy paid one dead HTTPS round trip, and an unreachable proxy turned that
-    // into hundreds per push in the notification extension (bugs.telegram.org/c/64534).
+    // into hundreds per push in the notification extension (bugs.rudy.chat/c/64534).
     // The native lookup below coalesces concurrent callers and retries every 2 s until
     // it succeeds; the 10 s bound keeps the old fallback of eventually handing the socket
     // the bare hostname, so an unresolvable name still fails within the transport's 20 s

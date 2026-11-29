@@ -62,7 +62,7 @@ final class StringWithAppliedEntitiesBlockFontsTests: XCTestCase {
 
     // Master's behaviour, which the bubble-free mode relies on: links and mentions take the body font.
     func testLinksAndMentionsTakeTheBodyFont() {
-        let string = self.apply("see t.me and @name", [MessageTextEntity(range: 4 ..< 8, type: .Url), MessageTextEntity(range: 13 ..< 18, type: .Mention)], blockFonts: self.system)
+        let string = self.apply("see rudy.chat and @name", [MessageTextEntity(range: 4 ..< 8, type: .Url), MessageTextEntity(range: 13 ..< 18, type: .Mention)], blockFonts: self.system)
         self.assertFont(string, at: 5, is: self.newYork.regular)
         self.assertFont(string, at: 14, is: self.newYork.regular)
         XCTAssertEqual(string.attribute(.foregroundColor, at: 5, effectiveRange: nil) as? UIColor, UIColor.blue)
@@ -83,7 +83,7 @@ final class StringWithAppliedEntitiesBlockFontsTests: XCTestCase {
         _ = add(" ", [])
         let italic = add("ital", [.Italic])
         _ = add(" ", [])
-        let link = add("t.me", [.Url])
+        let link = add("rudy.chat", [.Url])
         _ = add(" ", [])
         let mention = add("@name", [.Mention])
         _ = add(" ", [])

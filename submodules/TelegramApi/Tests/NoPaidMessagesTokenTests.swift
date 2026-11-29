@@ -5,7 +5,7 @@ import XCTest
 final class NoPaidMessagesTokenTests: XCTestCase {
     func testRequiredURLAndNewExpiryFlagRoundTrip() throws {
         for expires: Int32? in [nil, 1800000000] {
-            let url = "https://t.me/contact/XXXX:YYYZZZ?free=AABBCC"
+            let url = "https://rudy.chat/contact/XXXX:YYYZZZ?free=AABBCC"
             let value = Api.ExportedNoPaidMessagesToken.exportedNoPaidMessagesToken(.init(flags: expires == nil ? 0 : 1, token: "AABBCC", url: url, expires: expires))
             let buffer = Buffer()
             Api.serializeObject(value, buffer: buffer, boxed: true)

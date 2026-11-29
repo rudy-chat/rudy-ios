@@ -22,7 +22,7 @@ final class InstantPageReferencedUsersTests: XCTestCase {
     }
 
     func testPageWithoutUsersRefersToNone() {
-        let urlButton = InstantPageButton(text: .plain("Open"), action: .url("https://t.me"), color: nil)
+        let urlButton = InstantPageButton(text: .plain("Open"), action: .url("https://rudy.chat"), color: nil)
         XCTAssertEqual(page([.paragraph(.plain("hello")), .buttonRow(alignment: .center, buttons: [urlButton])]).referencedUserIds, [])
     }
 

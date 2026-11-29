@@ -99,7 +99,7 @@ final class InstantPageV2NestedTapCallbackTests: XCTestCase {
     }
 
     func testAnInlineButtonInATableCellReachesTheHost() throws {
-        let button = InstantPageButton(text: .plain("123"), action: .url("https://telegram.org"), color: nil)
+        let button = InstantPageButton(text: .plain("123"), action: .url("https://rudy.chat"), color: nil)
         var tapped: [InstantPageButton] = []
         let pageView = self.render([makeTableItem([makeInlineButtonItem(button)])]) { pageView in
             pageView.buttonTapped = { button, _ in
@@ -118,7 +118,7 @@ final class InstantPageV2NestedTapCallbackTests: XCTestCase {
     /// The host may set its callbacks after the page has been laid out: the bubble assigns them
     /// before every `update`, but nothing must depend on that order.
     func testACallbackSetAfterLayoutIsStillReached() throws {
-        let button = InstantPageButton(text: .plain("123"), action: .url("https://telegram.org"), color: nil)
+        let button = InstantPageButton(text: .plain("123"), action: .url("https://rudy.chat"), color: nil)
         let pageView = self.render([makeTableItem([makeInlineButtonItem(button)])]) { _ in }
         var tapped: [InstantPageButton] = []
         pageView.buttonTapped = { button, _ in
@@ -132,7 +132,7 @@ final class InstantPageV2NestedTapCallbackTests: XCTestCase {
     }
 
     func testAButtonRowInADetailsBodyReachesTheHost() throws {
-        let button = InstantPageButton(text: .plain("Website"), action: .url("https://core.telegram.org"), color: nil)
+        let button = InstantPageButton(text: .plain("Website"), action: .url("https://core.rudy.chat"), color: nil)
         var tapped: [InstantPageButton] = []
         let pageView = self.render([makeDetailsItem([makeButtonRowItem(button)])]) { pageView in
             pageView.buttonTapped = { button, _ in
@@ -150,7 +150,7 @@ final class InstantPageV2NestedTapCallbackTests: XCTestCase {
     /// The body of a `<details>` that was laid out collapsed is built only when it expands, inside
     /// the reused details view's own update, and every view on the way is a reused one.
     func testAButtonInADetailsBodyBuiltOnExpandReachesTheHost() throws {
-        let button = InstantPageButton(text: .plain("Website"), action: .url("https://core.telegram.org"), color: nil)
+        let button = InstantPageButton(text: .plain("Website"), action: .url("https://core.rudy.chat"), color: nil)
         var tapped: [InstantPageButton] = []
         let pageView = self.render([makeDetailsItem([makeButtonRowItem(button)], isExpanded: false)]) { pageView in
             pageView.buttonTapped = { button, _ in
@@ -170,7 +170,7 @@ final class InstantPageV2NestedTapCallbackTests: XCTestCase {
     }
 
     func testAButtonInATableInsideADetailsBodyReachesTheHost() throws {
-        let button = InstantPageButton(text: .plain("123"), action: .url("https://telegram.org"), color: nil)
+        let button = InstantPageButton(text: .plain("123"), action: .url("https://rudy.chat"), color: nil)
         var tapped: [InstantPageButton] = []
         let pageView = self.render([makeDetailsItem([makeTableItem([makeInlineButtonItem(button)])])]) { pageView in
             pageView.buttonTapped = { button, _ in
@@ -199,7 +199,7 @@ final class InstantPageV2NestedTapCallbackTests: XCTestCase {
     }
 
     func testATopLevelButtonStillReachesTheHost() throws {
-        let button = InstantPageButton(text: .plain("Website"), action: .url("https://core.telegram.org"), color: nil)
+        let button = InstantPageButton(text: .plain("Website"), action: .url("https://core.rudy.chat"), color: nil)
         var tapped: [InstantPageButton] = []
         let pageView = self.render([makeButtonRowItem(button)]) { pageView in
             pageView.buttonTapped = { button, _ in

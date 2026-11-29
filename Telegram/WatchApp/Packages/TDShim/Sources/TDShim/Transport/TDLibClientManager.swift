@@ -13,7 +13,7 @@ public class TDLibClient: TDLibApi, Equatable {
     public let id: Int32
     public private(set) var awaitingCompletions = ConcurrentDictionary<String, (Data) -> Void>()
     public let updateHandler: (Data, TDLibClient) -> Void
-    /// 'updateHandlerQueue' is a client-specific queue for incoming updates and responses. Serial queue ensures an order of updates https://core.telegram.org/tdlib/getting-started#handling-updates
+    /// 'updateHandlerQueue' is a client-specific queue for incoming updates and responses. Serial queue ensures an order of updates https://core.rudy.chat/tdlib/getting-started#handling-updates
     public let updateHandlerQueue: DispatchQueue
     /// 'queryQueue' is a client-specific queue for outgoing requests. It's a concurrent queue, so some requests may be dispatched earlier even if they were called later.
     private let queryQueue: DispatchQueue
@@ -143,7 +143,7 @@ open class TDLibClientManager {
     /// Returned client has been already "activated" with `getOption("version")` call and will receive updates immediatelly.
     ///
     ///
-    /// - Parameter updateHandler: Handler closure that will get access to ``Data`` with update and corresponding ``TDLibClient``. Will run in a serial client-specific ``DispatchQueue`` without blocking any other clients or ``td_receive``. https://core.telegram.org/tdlib/getting-started#handling-updates
+    /// - Parameter updateHandler: Handler closure that will get access to ``Data`` with update and corresponding ``TDLibClient``. Will run in a serial client-specific ``DispatchQueue`` without blocking any other clients or ``td_receive``. https://core.rudy.chat/tdlib/getting-started#handling-updates
     public func createClient(updateHandler: @escaping (Data, TDLibClient) -> Void) -> TDLibClient {
         let newClient = TDLibClient(updateHandler: updateHandler, logger: self.logger)
         self.clients[newClient.id] = newClient

@@ -11,14 +11,14 @@ final class ButtonActionCodecTests: XCTestCase {
     }
 
     func testNamedActionsRoundTrip() {
-        assertRoundTrips(.url("https://telegram.org"))
+        assertRoundTrips(.url("https://rudy.chat"))
         assertRoundTrips(.copyText(payload: "hello"))
         assertRoundTrips(.openUserProfile(peerId: EnginePeer.Id(namespace: Namespaces.Peer.CloudUser, id: EnginePeer.Id.Id._internalFromInt64Value(123456789))))
         assertRoundTrips(.disabled)
     }
 
     func testNamedActionsUseNamedCases() {
-        XCTAssertEqual(buttonAction(from: .url("https://telegram.org")), .url("https://telegram.org"))
+        XCTAssertEqual(buttonAction(from: .url("https://rudy.chat")), .url("https://rudy.chat"))
         XCTAssertEqual(buttonAction(from: .copyText(payload: "hi")), .copyText("hi"))
         XCTAssertEqual(buttonAction(from: .disabled), .disabled)
         let peerId = EnginePeer.Id(namespace: Namespaces.Peer.CloudUser, id: EnginePeer.Id.Id._internalFromInt64Value(777))
@@ -28,8 +28,8 @@ final class ButtonActionCodecTests: XCTestCase {
     /// Every action Core cannot name must survive verbatim through the opaque blob.
     func testUnsupportedActionsRoundTripVerbatim() {
         assertRoundTrips(.callback(requiresPassword: true, data: MemoryBuffer(data: Data([0x01, 0x02, 0xff]))))
-        assertRoundTrips(.urlAuth(url: "https://telegram.org", buttonId: 7))
-        assertRoundTrips(.openWebView(url: "https://telegram.org/app", simple: true))
+        assertRoundTrips(.urlAuth(url: "https://rudy.chat", buttonId: 7))
+        assertRoundTrips(.openWebView(url: "https://rudy.chat/app", simple: true))
         assertRoundTrips(.switchInline(samePeer: true, query: "q", peerTypes: [.users, .bots]))
         assertRoundTrips(.openWebApp)
         assertRoundTrips(.payment)
@@ -94,11 +94,11 @@ final class ButtonActionCodecTests: XCTestCase {
                 ChatInputRun(text: "bold", attributes: ChatInputInlineAttributes(bold: true)),
                 ChatInputRun(text: "link", attributes: {
                     var a = ChatInputInlineAttributes()
-                    a.entity = .url("https://telegram.org")
+                    a.entity = .url("https://rudy.chat")
                     return a
                 }()),
             ],
-            action: .url("https://telegram.org")
+            action: .url("https://rudy.chat")
         )
         XCTAssertEqual(chatInputButton(fromButtonRef: buttonRef(fromChatInputButton: original)), original)
     }
@@ -114,13 +114,13 @@ final class ButtonSendPathTests: XCTestCase {
 
     private func inlineButtonRun(_ label: String) -> TextRun {
         var attributes = CharacterAttributes.plain
-        attributes.button = ButtonRef(label: [TextRun(text: label)], action: .url("https://telegram.org"))
+        attributes.button = ButtonRef(label: [TextRun(text: label)], action: .url("https://rudy.chat"))
         return TextRun(text: "\u{FFFC}", attributes: attributes)
     }
 
     func testButtonRowForcesTheRichPath() {
         let row = ButtonRowBlock(id: BlockID.generate(),
-                                 buttons: [ButtonRef(label: [TextRun(text: "Go")], action: .url("https://telegram.org"))],
+                                 buttons: [ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))],
                                  alignment: .justify)
         let document = Document(blocks: [paragraph([TextRun(text: "hi")]), .buttonRow(row)])
         guard case let .rich(page) = composeRichMessage(from: document) else {
@@ -148,13 +148,13 @@ final class ButtonSendPathTests: XCTestCase {
             return XCTFail("expected a RichText.textButton, got \(text)")
         }
         XCTAssertEqual(button.text.plainText, "Go")
-        XCTAssertEqual(button.action, .url("https://telegram.org"))
+        XCTAssertEqual(button.action, .url("https://rudy.chat"))
     }
 
     func testEmittedRowCarriesAlignmentActionAndStyle() {
         let row = ButtonRowBlock(
             id: BlockID.generate(),
-            buttons: [ButtonRef(label: [TextRun(text: "Open")], action: .url("https://telegram.org"), color: .success, isLink: true)],
+            buttons: [ButtonRef(label: [TextRun(text: "Open")], action: .url("https://rudy.chat"), color: .success, isLink: true)],
             alignment: .center
         )
         guard case let .rich(page) = composeRichMessage(from: Document(blocks: [.buttonRow(row)])),
@@ -162,7 +162,7 @@ final class ButtonSendPathTests: XCTestCase {
             return XCTFail("expected one buttonRow block")
         }
         XCTAssertEqual(alignment, .center)
-        XCTAssertEqual(buttons[0].action, .url("https://telegram.org"))
+        XCTAssertEqual(buttons[0].action, .url("https://rudy.chat"))
         XCTAssertEqual(buttons[0].color, .success)
         XCTAssertTrue(buttons[0].isLink)
     }

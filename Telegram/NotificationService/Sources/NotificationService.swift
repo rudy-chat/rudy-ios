@@ -1525,7 +1525,7 @@ private final class NotificationServiceHandler {
                                 // without one, a push arriving while no connection can be established (a
                                 // dead proxy, a blocked network) kept polling until the system expired the
                                 // extension, and every retry along the way was a fresh connection attempt
-                                // (bugs.telegram.org/c/64534, /c/61583). Giving up shows the payload's own
+                                // (bugs.rudy.chat/c/64534, /c/61583). Giving up shows the payload's own
                                 // text instead of the fetched message, which is the same content the
                                 // expiry path would have shown, only sooner and without the retries.
                                 let connectionDeadline = strongSelf.startTimestamp + 25.0

@@ -10,7 +10,7 @@ import TelegramCore
 /// Siri's "Announce Notifications" flow (AirPods, CarPlay) sends a search that names the
 /// delivered notification in `notificationIdentifiers`. Answering that with every unread
 /// message is what made Siri re-read the whole backlog on each new message
-/// (bugs.telegram.org/c/6940).
+/// (bugs.rudy.chat/c/6940).
 final class MessageSearchScopeTests: XCTestCase {
     private func messageId(_ id: Int32) -> MessageId {
         return MessageId(peerId: PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(1001)), namespace: Namespaces.Message.Cloud, id: id)

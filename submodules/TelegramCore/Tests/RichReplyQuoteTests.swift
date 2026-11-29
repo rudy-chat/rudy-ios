@@ -50,7 +50,7 @@ final class RichReplyQuoteTests: XCTestCase {
     }
 
     func testMiddleNodesAreKeptWhole() {
-        let middle: RichText = .concat([.italic(.plain("mid ")), .url(text: .plain("link"), url: "https://t.me", webpageId: nil)])
+        let middle: RichText = .concat([.italic(.plain("mid ")), .url(text: .plain("link"), url: "https://rudy.chat", webpageId: nil)])
         let nodes = page([.paragraph(.plain("first")), .paragraph(middle), .paragraph(.plain("last"))]).quotableNodes
         let result = quote(nodes, ([0], 2), ([2], 2))
         XCTAssertEqual(result?.richText, [.plain("rst"), middle, .plain("la")])

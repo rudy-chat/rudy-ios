@@ -23,7 +23,7 @@ final class InstantPageBlockNewCasesTests: XCTestCase {
     }
 
     private func button(_ label: String, _ color: ReplyMarkupButton.Style.Color? = nil) -> InstantPageButton {
-        return InstantPageButton(text: .plain(label), action: .url("https://t.me/\(label)"), color: color)
+        return InstantPageButton(text: .plain(label), action: .url("https://rudy.chat/\(label)"), color: color)
     }
 
     private func caption(_ text: String) -> InstantPageCaption {

@@ -15,7 +15,7 @@ final class ButtonRenderingTests: XCTestCase {
     }
 
     private func button(_ label: String, color: ButtonColor? = .danger) -> ButtonRef {
-        ButtonRef(label: [TextRun(text: label)], action: .url("https://telegram.org"), color: color)
+        ButtonRef(label: [TextRun(text: label)], action: .url("https://rudy.chat"), color: color)
     }
 
     private func buttonRun(_ label: String) -> TextRun {

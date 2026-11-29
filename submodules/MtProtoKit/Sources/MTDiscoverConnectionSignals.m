@@ -197,7 +197,7 @@
         // same place: N of them carry exactly the information of one, and each one is a
         // connection opened through the proxy. When the proxy is unreachable that fan-out
         // (addresses x ports, every round) was most of the retry storm the notification
-        // extension produced (bugs.telegram.org/c/64534). Probe a single address, IPv4
+        // extension produced (bugs.rudy.chat/c/64534). Probe a single address, IPv4
         // first because IPv6 reachability is not otherwise known here.
         MTDatacenterAddress *chosen = nil;
         for (MTDatacenterAddress *address in bestAddressList) {

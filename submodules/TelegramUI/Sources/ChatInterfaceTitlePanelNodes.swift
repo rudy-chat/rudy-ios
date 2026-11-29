@@ -237,7 +237,7 @@ func titlePanelForChatPresentationInterfaceState(_ chatPresentationInterfaceStat
 /// It is deliberately NOT one of the mutually exclusive panels returned by
 /// `titlePanelForChatPresentationInterfaceState`: it used to be, ranked above the pinned-message
 /// context, so for as long as a business bot managed a chat the pinned-message bar was replaced by
-/// the bot bar and the pinned messages were unreachable from the chat (bugs.telegram.org/c/45791).
+/// the bot bar and the pinned messages were unreachable from the chat (bugs.rudy.chat/c/45791).
 /// The chat node gives this panel its own slot in the header-panel stack, above the pinned bar,
 /// so both are visible.
 ///

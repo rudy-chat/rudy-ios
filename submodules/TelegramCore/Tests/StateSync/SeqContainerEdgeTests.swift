@@ -9,7 +9,7 @@ import TelegramApi
 /// `(seq, seq - seqStart + 1)`, UpdateMessageService.swift) and is applied only when `local == end - count`,
 /// skipped when `local >= end`, a hole otherwise (`finalStateWithUpdateGroups`, Sync/SyncSequencing.swift). So a
 /// container that starts at or below the local seq but ends above it, and one with `seq_start == 0`, are holes:
-/// the gap wait and one getDifference, which fetches whatever they carried, where core.telegram.org/api/updates
+/// the gap wait and one getDifference, which fetches whatever they carried, where core.rudy.chat/api/updates
 /// would ignore them. Costly but safe; a change to either rule changes these pins on purpose.
 final class SeqContainerEdgeTests: StateSyncTestCase {
     /// Pushes `container` and returns once the gap wait has ended in its getDifference and that cycle finished.

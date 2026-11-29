@@ -6,7 +6,7 @@ import TelegramCore
 
 /// With more than one account signed in, a notification names the account it was delivered to
 /// ("Alice → peter"), as it did before the 2021 rewrite of the extension dropped it
-/// (bugs.telegram.org/c/18387).
+/// (bugs.rudy.chat/c/18387).
 final class NotificationRecipientAccountTests: XCTestCase {
     private func record(_ id: Int64, loggedOut: Bool = false) -> AccountRecord<TelegramAccountManagerTypes.Attribute> {
         return AccountRecord<TelegramAccountManagerTypes.Attribute>(id: AccountRecordId(rawValue: id), attributes: loggedOut ? [.loggedOut(LoggedOutAccountAttribute())] : [], temporarySessionId: nil)

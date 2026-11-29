@@ -70,19 +70,19 @@ static NSAttributedStringKey const IDFormattingUnrelatedAttribute =
     IDBlockTextView *view = [self viewWithStrings:@[@"alpha beta"]];
     [self setSelection:NSMakeRange(0, 5) inView:view];
 
-    [view setHostAttributeValue:@"https://telegram.org"
+    [view setHostAttributeValue:@"https://rudy.chat"
                          forKey:IDFormattingUnrelatedAttribute];
 
     XCTAssertEqualObjects(
         [view hostAttributeValueForKey:IDFormattingUnrelatedAttribute],
-        @"https://telegram.org",
+        @"https://rudy.chat",
         @"a host attribute set over the selection must read back from that selection");
 }
 
 - (void)testHostAttributeSetToNilRemovesIt {
     IDBlockTextView *view = [self viewWithStrings:@[@"alpha beta"]];
     [self setSelection:NSMakeRange(0, 5) inView:view];
-    [view setHostAttributeValue:@"https://telegram.org"
+    [view setHostAttributeValue:@"https://rudy.chat"
                          forKey:IDFormattingUnrelatedAttribute];
 
     [self setSelection:NSMakeRange(0, 5) inView:view];
@@ -97,7 +97,7 @@ static NSAttributedStringKey const IDFormattingUnrelatedAttribute =
 - (void)testHostAttributeOverAMixedSelectionReadsNil {
     IDBlockTextView *view = [self viewWithStrings:@[@"alpha beta"]];
     [self setSelection:NSMakeRange(0, 5) inView:view];
-    [view setHostAttributeValue:@"https://telegram.org"
+    [view setHostAttributeValue:@"https://rudy.chat"
                          forKey:IDFormattingUnrelatedAttribute];
 
     [self setSelection:NSMakeRange(0, 10) inView:view];
@@ -113,7 +113,7 @@ static NSAttributedStringKey const IDFormattingUnrelatedAttribute =
 - (void)testHostAttributeSurvivesATraitToggle {
     IDBlockTextView *view = [self viewWithStrings:@[@"alpha beta"]];
     [self setSelection:NSMakeRange(0, 5) inView:view];
-    [view setHostAttributeValue:@"https://telegram.org"
+    [view setHostAttributeValue:@"https://rudy.chat"
                          forKey:IDFormattingUnrelatedAttribute];
 
     [self setSelection:NSMakeRange(0, 5) inView:view];
@@ -122,7 +122,7 @@ static NSAttributedStringKey const IDFormattingUnrelatedAttribute =
     [self setSelection:NSMakeRange(0, 5) inView:view];
     XCTAssertEqualObjects(
         [view hostAttributeValueForKey:IDFormattingUnrelatedAttribute],
-        @"https://telegram.org",
+        @"https://rudy.chat",
         @"bolding a link must not drop the link");
 }
 

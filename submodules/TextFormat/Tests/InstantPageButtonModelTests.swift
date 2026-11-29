@@ -26,7 +26,7 @@ final class InstantPageButtonModelTests: XCTestCase {
 
     /// Exactly the 10 actions reachable from Api.InlineButtonType — i.e. the 10 union members.
     private static let inlineReachableActions: [ReplyMarkupButtonAction] = [
-        .url("https://t.me"),
+        .url("https://rudy.chat"),
         .urlAuth(url: "https://a", buttonId: 7),
         .openWebView(url: "https://w", simple: false),
         .callback(requiresPassword: true, data: MemoryBuffer(data: Data([1, 2, 3]))),
@@ -65,7 +65,7 @@ final class InstantPageButtonModelTests: XCTestCase {
     func test_nestedRichTextLabelSurvivesBothCodecs() throws {
         let button = InstantPageButton(
             text: .concat([.bold(.plain("Bold")), .plain(" and "), .italic(.plain("italic"))]),
-            action: .url("https://t.me"),
+            action: .url("https://rudy.chat"),
             color: .primary
         )
         XCTAssertEqual(self.postboxRoundTrip(button), button)

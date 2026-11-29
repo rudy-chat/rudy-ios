@@ -2932,7 +2932,7 @@ useReferenceImpl:(bool)useReferenceImpl {
             // only creates that module when no audio device hook is supplied. A real
             // AudioDeviceModuleIOS with recording disabled never delivers capture frames,
             // so with the hooks set the injected samples were buffered and never sent
-            // (bugs.telegram.org/c/22966). GroupInstanceReferenceImpl has no such branch and
+            // (bugs.rudy.chat/c/22966). GroupInstanceReferenceImpl has no such branch and
             // ignores external audio altogether, so this applies to the custom impl only.
             descriptor.createAudioDeviceModule = nullptr;
             descriptor.createWrappedAudioDeviceModule = nullptr;

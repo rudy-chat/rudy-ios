@@ -32,7 +32,7 @@ final class RichTextMappingTests: XCTestCase {
     }
 
     func testAnOrdinaryLinkStaysALink() {
-        XCTAssertEqual(richText(from: run("site", link: "https://telegram.org")), .url(text: .plain("site"), url: "https://telegram.org", webpageId: nil))
+        XCTAssertEqual(richText(from: run("site", link: "https://rudy.chat")), .url(text: .plain("site"), url: "https://rudy.chat", webpageId: nil))
     }
 
     func testASpoilerIsSentHidden() {
@@ -45,8 +45,8 @@ final class RichTextMappingTests: XCTestCase {
     func testALinkInsideASpoilerIsHiddenToo() {
         var attributes = CharacterAttributes.plain
         attributes.spoiler = true
-        attributes.link = "https://telegram.org"
-        XCTAssertEqual(richText(from: TextRun(text: "site", attributes: attributes)), .textSpoiler(text: .url(text: .plain("site"), url: "https://telegram.org", webpageId: nil)))
+        attributes.link = "https://rudy.chat"
+        XCTAssertEqual(richText(from: TextRun(text: "site", attributes: attributes)), .textSpoiler(text: .url(text: .plain("site"), url: "https://rudy.chat", webpageId: nil)))
     }
 
     func testAMarkerOfAnImpossibleUserIdStaysALink() {

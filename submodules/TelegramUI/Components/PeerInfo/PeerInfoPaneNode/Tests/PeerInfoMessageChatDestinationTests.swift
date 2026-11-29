@@ -8,7 +8,7 @@ import PeerInfoPaneNode
 final class PeerInfoMessageChatDestinationTests: XCTestCase {
     private let user = makeUser(id: 2)
 
-    // bugs.telegram.org/c/26706: a secret chat's profile describes the user, but its media belongs
+    // bugs.rudy.chat/c/26706: a secret chat's profile describes the user, but its media belongs
     // to the secret chat, which is what the profile's chat peer is.
     func testSecretChatProfileOpensTheSecretChat() {
         let secretChat = TelegramSecretChat(

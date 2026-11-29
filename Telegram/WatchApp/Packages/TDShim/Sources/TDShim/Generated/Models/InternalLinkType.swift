@@ -10,7 +10,7 @@
 import Foundation
 
 
-/// Describes an internal https://t.me or tg: link, which must be processed by the application in a special way
+/// Describes an internal https://rudy.chat or tg: link, which must be processed by the application in a special way
 /// This Swift enum is recursive.
 public indirect enum InternalLinkType: Codable, Equatable, Hashable {
 

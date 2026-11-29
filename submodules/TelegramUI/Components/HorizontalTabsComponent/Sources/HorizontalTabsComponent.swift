@@ -155,7 +155,7 @@ private let lensInset: CGFloat = 3.0
 ///
 /// Every slot is at least as wide as its tab. The narrower tabs grow to one common width until the
 /// row is full, so tabs of similar length still read as equal segments. Giving every tab the same
-/// slot whatever its width made long folder titles overlap (bugs.telegram.org/c/64681): the row
+/// slot whatever its width made long folder titles overlap (bugs.rudy.chat/c/64681): the row
 /// only checked that the tabs' total fit, and a tab wider than its share spilled over its
 /// neighbours.
 ///

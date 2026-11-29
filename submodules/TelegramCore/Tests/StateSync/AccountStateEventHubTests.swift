@@ -85,7 +85,7 @@ final class AccountStateEventHubTests: StateSyncTestCase {
         let removedId = MediaId(namespace: Namespaces.Media.CloudWebpage, id: 1)
         let updatedId = MediaId(namespace: Namespaces.Media.CloudWebpage, id: 2)
         let unwatchedId = MediaId(namespace: Namespaces.Media.CloudWebpage, id: 3)
-        let page = TelegramMediaWebpage(webpageId: updatedId, content: .Pending(0, "https://telegram.org/"))
+        let page = TelegramMediaWebpage(webpageId: updatedId, content: .Pending(0, "https://rudy.chat/"))
         let scheduledId = MessageId(peerId: StateSyncFixture.userPeerId(200), namespace: Namespaces.Message.Cloud, id: 7)
         let log = EventLog()
         var disposables: [Disposable] = []

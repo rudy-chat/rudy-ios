@@ -225,7 +225,7 @@ private func makeInternalUrlHandler(
 }
 
 private let internetSchemes: [String] = ["http", "https"]
-private let telegramMeHosts: [String] = ["t.me", "telegram.me", "telegram.dog"]
+private let telegramMeHosts: [String] = ["rudy.chat", "rudy.chat", "rudy.chat"]
 
 private func handleInternetUrl(
     parsedUrl: URL,
@@ -353,7 +353,7 @@ private func appendQueryItems(to base: String, items: [URLQueryItem]) -> String 
 }
 
 private func makeTelegramUrl(_ path: String, queryItems: [URLQueryItem] = []) -> String {
-    return appendQueryItems(to: "https://t.me\(path)", items: queryItems)
+    return appendQueryItems(to: "https://rudy.chat\(path)", items: queryItems)
 }
 
 /// Rudy: rudy:// is the app's own URL scheme, an alias of tg://. Every rudy: link becomes the matching tg: link and
@@ -479,7 +479,7 @@ private func openCheckedExternalUrl(context: AccountContext, urlContext: OpenURL
                       let components = URLComponents(url: parsedUrl, resolvingAgainstBaseURL: false) else {
                     return
                 }
-                handleInternalUrl("https://t.me/sendgrams" + (components.percentEncodedQuery.map { "?" + $0 } ?? ""))
+                handleInternalUrl("https://rudy.chat/sendgrams" + (components.percentEncodedQuery.map { "?" + $0 } ?? ""))
                 return
             }
             if let query = parsedUrl.query, let params = QueryParameters(query) {

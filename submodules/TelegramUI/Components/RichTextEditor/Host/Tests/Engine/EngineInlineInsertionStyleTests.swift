@@ -69,6 +69,6 @@ final class EngineInlineInsertionStyleTests: XCTestCase {
     }
 
     func test_insertingAnInlineButtonLeavesOneLineBoxInTheBlock() {
-        assertOneLineBoxAfter({ editor.insertInlineButton(ButtonRef(label: [TextRun(text: "Go")], action: .url("https://t.me"))) }, "button")
+        assertOneLineBoxAfter({ editor.insertInlineButton(ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))) }, "button")
     }
 }

@@ -22,7 +22,7 @@ final class DocumentButtonBridgeTests: XCTestCase {
     private func row(_ alignment: ButtonRowAlignment = .center) -> ButtonRowBlock {
         ButtonRowBlock(
             id: BlockID.generate(),
-            buttons: [ButtonRef(label: [TextRun(text: "Open")], action: .url("https://telegram.org"), color: .primary),
+            buttons: [ButtonRef(label: [TextRun(text: "Open")], action: .url("https://rudy.chat"), color: .primary),
                       ButtonRef(label: [TextRun(text: "Nope")], action: .disabled)],
             alignment: alignment
         )
@@ -66,7 +66,7 @@ final class DocumentButtonBridgeTests: XCTestCase {
 
     func testInlineButtonRoundTripsAsSingleObjectReplacement() {
         var attributes = CharacterAttributes.plain
-        attributes.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://telegram.org"), isLink: true)
+        attributes.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"), isLink: true)
         let document = Document(blocks: [.paragraph(ParagraphBlock(id: BlockID.generate(), style: .body, runs: [
             TextRun(text: "before "),
             TextRun(text: "\u{FFFC}", attributes: attributes),

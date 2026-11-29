@@ -27,7 +27,7 @@ final class InstantPageButtonLinkStyleTests: XCTestCase {
     }
 
     private func makeButton(color: ReplyMarkupButton.Style.Color?, isLink: Bool) -> InstantPageButton {
-        return InstantPageButton(text: .plain("Go"), action: .url("https://t.me"), color: color, isLink: isLink)
+        return InstantPageButton(text: .plain("Go"), action: .url("https://rudy.chat"), color: color, isLink: isLink)
     }
 
     // MARK: - Storage
@@ -71,7 +71,7 @@ final class InstantPageButtonLinkStyleTests: XCTestCase {
     func testLegacyPostboxRecordDecodesAsNotLink() {
         let encoder = PostboxEncoder()
         encoder.encodeObject(RichText.plain("Go"), forKey: "t")
-        ReplyMarkupButtonAction.url("https://t.me").encode(encoder)
+        ReplyMarkupButtonAction.url("https://rudy.chat").encode(encoder)
         encoder.encodeInt32(ReplyMarkupButton.Style.Color.danger.rawValue, forKey: "c")
 
         let decoded = InstantPageButton(decoder: PostboxDecoder(buffer: MemoryBuffer(data: encoder.makeData())))
@@ -83,7 +83,7 @@ final class InstantPageButtonLinkStyleTests: XCTestCase {
     func testLegacyFlatBuffersRecordDecodesAsNotLink() throws {
         var builder = FlatBufferBuilder(initialSize: 1024)
         let textOffset = RichText.plain("Go").encodeToFlatBuffers(builder: &builder)
-        let actionOffset = ReplyMarkupButtonAction.url("https://t.me").encodeToFlatBuffers(builder: &builder)
+        let actionOffset = ReplyMarkupButtonAction.url("https://rudy.chat").encodeToFlatBuffers(builder: &builder)
         let start = TelegramCore_InstantPageButton.startInstantPageButton(&builder)
         TelegramCore_InstantPageButton.add(text: textOffset, &builder)
         TelegramCore_InstantPageButton.add(action: actionOffset, &builder)

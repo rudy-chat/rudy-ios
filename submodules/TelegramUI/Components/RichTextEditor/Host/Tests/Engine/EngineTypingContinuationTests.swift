@@ -41,7 +41,7 @@ final class EngineTypingContinuationTests: XCTestCase {
     /// extended even across a space — so a whole following sentence became part of the URL's run.
     func test_typingAfterALinkDoesNotExtendIt() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         placeCaretAtEnd()
         editor.engine.insertText(" and more")
 
@@ -67,7 +67,7 @@ final class EngineTypingContinuationTests: XCTestCase {
     /// a URL would silently tear it in three.
     func test_typingInsideALinkDoesExtendIt() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         let middle = editor.engine.position(from: editor.engine.beginningOfDocument, offset: 2)!
         editor.engine.selectedTextRange = editor.engine.textRange(from: middle, to: middle)
         editor.engine.insertText("ZZ")
@@ -81,7 +81,7 @@ final class EngineTypingContinuationTests: XCTestCase {
     /// it, so "alpha" + "s" is one link and "alpha" + ", x" is not.
     func test_typingAWordCharacterAfterALinkJoinsIt() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         placeCaretAtEnd()
         editor.engine.insertText("s")
 
@@ -91,7 +91,7 @@ final class EngineTypingContinuationTests: XCTestCase {
 
     func test_typingPunctuationAfterALinkDoesNotJoinIt() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         placeCaretAtEnd()
         editor.engine.insertText(".")
 
@@ -104,7 +104,7 @@ final class EngineTypingContinuationTests: XCTestCase {
     /// reproduces the actual sequence.
     func test_typingASpaceThenAWordAfterALinkJoinsNeither() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         placeCaretAtEnd()
         for character in " and" { editor.engine.insertText(String(character)) }
 

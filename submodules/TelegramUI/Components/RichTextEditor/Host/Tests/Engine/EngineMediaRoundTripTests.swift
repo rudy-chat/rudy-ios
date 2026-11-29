@@ -84,14 +84,14 @@ final class EngineMediaRoundTripTests: XCTestCase {
 
     func test_theCaptionKeepsBoldLinkAndCustomEmoji() {
         var bold = CharacterAttributes(); bold.bold = true
-        var link = CharacterAttributes(); link.link = "https://t.me"
+        var link = CharacterAttributes(); link.link = "https://rudy.chat"
         var emoji = CharacterAttributes(); emoji.emoji = EmojiRef(id: "5202", instanceID: "i1")
         editor.document = Document(blocks: [photo("a", caption: [
             TextRun(text: "b", attributes: bold), TextRun(text: "l", attributes: link), TextRun(text: "\u{FFFC}", attributes: emoji)])])
         guard case let .media(media) = editor.document.blocks[0] else { return XCTFail("\(editor.document.blocks)") }
         XCTAssertEqual(media.caption.map(\.text), ["b", "l", "\u{FFFC}"])
         XCTAssertEqual(media.caption[0].attributes.bold, true)
-        XCTAssertEqual(media.caption[1].attributes.link, "https://t.me")
+        XCTAssertEqual(media.caption[1].attributes.link, "https://rudy.chat")
         XCTAssertEqual(media.caption[2].attributes.emoji?.id, "5202")
         XCTAssertNil(media.caption[0].attributes.fontSize, "the caption size is the style's, never pinned into the model")
         XCTAssertNil(media.caption[0].attributes.foreground, "the secondary text colour is the theme's, never the model's")

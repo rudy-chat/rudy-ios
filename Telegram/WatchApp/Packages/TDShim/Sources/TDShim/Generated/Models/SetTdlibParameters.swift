@@ -13,10 +13,10 @@ import Foundation
 /// Sets the parameters for TDLib initialization. Works only when the current authorization state is authorizationStateWaitTdlibParameters
 public struct SetTdlibParameters: Codable, Equatable, Hashable {
 
-    /// Application identifier hash for Telegram API access, which can be obtained at https://my.telegram.org
+    /// Application identifier hash for Telegram API access, which can be obtained at https://my.rudy.chat
     public let apiHash: String?
 
-    /// Application identifier for Telegram API access, which can be obtained at https://my.telegram.org
+    /// Application identifier for Telegram API access, which can be obtained at https://my.rudy.chat
     public let apiId: Int?
 
     /// Application version; must be non-empty

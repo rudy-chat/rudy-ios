@@ -5,7 +5,7 @@ import TelegramUIPreferences
 import TelegramPresentationData
 @testable import InstantPageUI
 
-/// A rich message in a chat bubble follows Settings ▸ Appearance ▸ Text Size (bugs.telegram.org/c/62776).
+/// A rich message in a chat bubble follows Settings ▸ Appearance ▸ Text Size (bugs.rudy.chat/c/62776).
 /// The bubble expresses the setting as ONE content scale, `baseDisplaySize / 17`, which the renderer applies
 /// once to the theme's fonts and once to `InstantPageMetrics`. These tests pin the rounding contract that
 /// makes the fractional scale safe: fonts land on whole points, and the three "one step below body"

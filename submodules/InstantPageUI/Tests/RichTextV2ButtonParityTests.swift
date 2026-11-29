@@ -158,8 +158,8 @@ final class RichTextV2ButtonParityTests: XCTestCase {
             // `.url` DOES carry one, so the badge reserve binds once the padding drops below it. The
             // two sides must agree on that interaction too, not just on the padding.
             XCTAssertEqual(
-                editorLabels(labels: labels, alignment: editorAlignment, width: 320.0, action: .url("https://telegram.org")),
-                rendererLabels(labels: labels, alignment: rendererAlignment, width: 320.0, action: .url("https://telegram.org")),
+                editorLabels(labels: labels, alignment: editorAlignment, width: 320.0, action: .url("https://rudy.chat")),
+                rendererLabels(labels: labels, alignment: rendererAlignment, width: 320.0, action: .url("https://rudy.chat")),
                 "badge, \(rendererAlignment)")
         }
     }
@@ -265,8 +265,8 @@ final class RichTextV2ButtonParityTests: XCTestCase {
     }
 
     func testInlinePillWidthMatchesTheRendererWithAndWithoutAnIcon() {
-        XCTAssertEqual(self.editorInlineWidth(action: .url("https://telegram.org")),
-                       self.rendererInlineWidth(action: .url("https://telegram.org")),
+        XCTAssertEqual(self.editorInlineWidth(action: .url("https://rudy.chat")),
+                       self.rendererInlineWidth(action: .url("https://rudy.chat")),
                        accuracy: 0.5, "icon-bearing")
         XCTAssertEqual(self.editorInlineWidth(action: .disabled),
                        self.rendererInlineWidth(action: .disabled),
@@ -276,10 +276,10 @@ final class RichTextV2ButtonParityTests: XCTestCase {
     /// And that the difference is the reserve itself on BOTH sides — two equal widths could also mean
     /// neither side reserved anything.
     func testBothSidesChargeTheIconReserveToTheSamePill() {
-        XCTAssertEqual(self.rendererInlineWidth(action: .url("https://telegram.org"))
+        XCTAssertEqual(self.rendererInlineWidth(action: .url("https://rudy.chat"))
                         - self.rendererInlineWidth(action: .disabled),
                        richTextInlineButtonIconReserve, accuracy: 0.01)
-        XCTAssertEqual(self.editorInlineWidth(action: .url("https://telegram.org"))
+        XCTAssertEqual(self.editorInlineWidth(action: .url("https://rudy.chat"))
                         - self.editorInlineWidth(action: .disabled),
                        richTextInlineButtonIconReserve, accuracy: 0.01)
     }

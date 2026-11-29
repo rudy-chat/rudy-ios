@@ -8,7 +8,7 @@ import LiquidLens
 @testable import HorizontalTabsComponent
 
 /// The layout of `HorizontalTabsComponent`, whose `.fill` mode the chat list's folder tabs use
-/// (bugs.telegram.org/c/64681).
+/// (bugs.rudy.chat/c/64681).
 ///
 /// When the tabs fit side by side, `.fill` stretches them across the whole bar. It used to do that
 /// by giving every tab the same slot, checking only that the tabs' TOTAL width fit, and centring

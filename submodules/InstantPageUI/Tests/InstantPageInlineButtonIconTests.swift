@@ -30,7 +30,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     // MARK: - Width
 
     func testAnIconBearingInlinePillIsWiderByExactlyTheIconReserve() {
-        let withIcon = self.inlineAttachment(.url("https://telegram.org"))
+        let withIcon = self.inlineAttachment(.url("https://rudy.chat"))
         let withoutIcon = self.inlineAttachment(.disabled)
 
         XCTAssertEqual(withIcon.size.width - withoutIcon.size.width, richTextInlineButtonIconReserve, accuracy: 0.01)
@@ -39,7 +39,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     /// The icon rides on the same line as the label, so it must not make the pill taller — a taller
     /// pill would push the whole text line apart.
     func testTheIconDoesNotChangeThePillsHeight() {
-        let withIcon = self.inlineAttachment(.url("https://telegram.org"))
+        let withIcon = self.inlineAttachment(.url("https://rudy.chat"))
         let withoutIcon = self.inlineAttachment(.disabled)
 
         XCTAssertEqual(withIcon.size.height, withoutIcon.size.height, accuracy: 0.01)
@@ -52,14 +52,14 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     }
 
     func testAnIconBearingInlinePillReservesTheIconAndItsGap() {
-        XCTAssertEqual(self.inlineAttachment(.url("https://telegram.org")).iconReserve, richTextInlineButtonIconReserve)
+        XCTAssertEqual(self.inlineAttachment(.url("https://rudy.chat")).iconReserve, richTextInlineButtonIconReserve)
     }
 
     /// A block-row pill keeps its corner badge, whose room comes from the row layout's side inset —
     /// NOT from the pill's own width. Adding the inline reserve there would widen every row button.
     func testABlockRowPillReservesNoInlineIconWidth() {
         let attachment = instantPageInlineButtonAttachment(
-            button: self.button(.url("https://telegram.org")),
+            button: self.button(.url("https://rudy.chat")),
             labelString: makePlainLabelPiece("Open"),
             horizontalPadding: instantPageBlockButtonHorizontalPadding,
             iconPlacement: .blockBadge)
@@ -73,7 +73,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     /// ink width from `size.width` without subtracting the reserve and the label slides right by half
     /// of it, dragging the emoji squares with it.
     func testTheLabelStillStartsAtTheHorizontalPadding() {
-        let attachment = self.inlineAttachment(.url("https://telegram.org"))
+        let attachment = self.inlineAttachment(.url("https://rudy.chat"))
         let origin = instantPageButtonLabelOrigin(attachment: attachment, pillSize: attachment.size)
 
         XCTAssertEqual(origin.x, instantPageInlineButtonHorizontalPadding, accuracy: 0.01)
@@ -82,7 +82,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     /// The icon's trailing edge lands on the pill's ordinary padding — exactly where the label's would
     /// have. That is what makes the pill read as "label, then icon" rather than "label with a gap".
     func testTheIconSitsInsideTheTrailingPadding() {
-        let attachment = self.inlineAttachment(.url("https://telegram.org"))
+        let attachment = self.inlineAttachment(.url("https://rudy.chat"))
         let frame = instantPageInlineButtonIconFrame(attachment: attachment, pillSize: attachment.size)
 
         XCTAssertEqual(frame.maxX, attachment.size.width - instantPageInlineButtonHorizontalPadding, accuracy: 0.01)
@@ -91,7 +91,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     }
 
     func testTheIconIsSeparatedFromTheLabelByTheIconSpacing() {
-        let attachment = self.inlineAttachment(.url("https://telegram.org"))
+        let attachment = self.inlineAttachment(.url("https://rudy.chat"))
         let origin = instantPageButtonLabelOrigin(attachment: attachment, pillSize: attachment.size)
         let labelInkWidth = CGFloat(CTLineGetTypographicBounds(CTLineCreateWithAttributedString(attachment.labelString), nil, nil, nil))
         let frame = instantPageInlineButtonIconFrame(attachment: attachment, pillSize: attachment.size)
@@ -103,7 +103,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     /// cap box is the one that reads as aligned: a pill's box is asymmetric around the text because it
     /// includes the descender.
     func testTheIconIsCentredOnTheLabelsCapBox() {
-        let attachment = self.inlineAttachment(.url("https://telegram.org"))
+        let attachment = self.inlineAttachment(.url("https://rudy.chat"))
         let origin = instantPageButtonLabelOrigin(attachment: attachment, pillSize: attachment.size)
         let frame = instantPageInlineButtonIconFrame(attachment: attachment, pillSize: attachment.size)
 
@@ -115,7 +115,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
     /// A row pill's frame is stretched to the column width, so its label centres within it. The icon
     /// has to travel with the label rather than pinning to the pill edge, or the two separate.
     func testTheIconFollowsTheLabelWhenThePillIsWiderThanItsNaturalSize() {
-        let attachment = self.inlineAttachment(.url("https://telegram.org"))
+        let attachment = self.inlineAttachment(.url("https://rudy.chat"))
         let stretched = CGSize(width: attachment.size.width + 60.0, height: attachment.size.height)
         let origin = instantPageButtonLabelOrigin(attachment: attachment, pillSize: stretched)
         let frame = instantPageInlineButtonIconFrame(attachment: attachment, pillSize: stretched)
@@ -134,7 +134,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
         let longLabel = makePlainLabelPiece("A rather long button label")
         let cap: CGFloat = 120.0
         let withIcon = instantPageInlineButtonAttachment(
-            button: self.button(.url("https://telegram.org")), labelString: longLabel, maxWidth: cap)
+            button: self.button(.url("https://rudy.chat")), labelString: longLabel, maxWidth: cap)
         let withoutIcon = instantPageInlineButtonAttachment(
             button: self.button(.disabled), labelString: longLabel, maxWidth: cap)
 
@@ -154,7 +154,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
             makeBodyTextEmojiPlaceholder(font: testButtonLabelFont, fileId: 1)
         ])
         let withIcon = instantPageInlineButtonAttachment(
-            button: self.button(.url("https://telegram.org")), labelString: emojiLabel)
+            button: self.button(.url("https://rudy.chat")), labelString: emojiLabel)
         let withoutIcon = instantPageInlineButtonAttachment(
             button: self.button(.disabled), labelString: emojiLabel)
 
@@ -180,7 +180,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
         stack.push(.textColor(.black))
         stack.push(.fontSize(17.0))
         let string = attributedStringForRichText(
-            .textButton(InstantPageButton(text: .plain("Open"), action: .url("https://telegram.org"), color: nil)),
+            .textButton(InstantPageButton(text: .plain("Open"), action: .url("https://rudy.chat"), color: nil)),
             styleStack: stack)
 
         let attachment = string.attribute(NSAttributedString.Key(rawValue: InstantPageInlineButtonAttribute),
@@ -195,7 +195,7 @@ final class InstantPageInlineButtonIconTests: XCTestCase {
         stack.push(.textColor(.black))
         stack.push(.fontSize(17.0))
         let string = attributedStringForRichText(
-            .textButton(InstantPageButton(text: .plain("Open"), action: .url("https://telegram.org"), color: nil)),
+            .textButton(InstantPageButton(text: .plain("Open"), action: .url("https://rudy.chat"), color: nil)),
             styleStack: stack)
 
         guard let attachment = string.attribute(NSAttributedString.Key(rawValue: InstantPageInlineButtonAttribute),

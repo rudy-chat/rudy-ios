@@ -678,7 +678,7 @@ final class ChatInputContentModelTests: XCTestCase {
     private func buttonRow(_ alignment: InstantPageButtonRowAlignment = .justify) -> ChatInputButtonRow {
         ChatInputButtonRow(
             buttons: [
-                ChatInputButton(label: [ChatInputRun(text: "Open")], action: .url("https://telegram.org"), color: .primary, isLink: false),
+                ChatInputButton(label: [ChatInputRun(text: "Open")], action: .url("https://rudy.chat"), color: .primary, isLink: false),
                 ChatInputButton(label: [ChatInputRun(text: "Pay")], action: .payment, color: .danger, isLink: true),
             ],
             alignment: alignment
@@ -694,7 +694,7 @@ final class ChatInputContentModelTests: XCTestCase {
 
     func test_inlineButtonRun_isNotEntityExpressible() {
         var attributes = ChatInputInlineAttributes()
-        attributes.entity = .button(ChatInputButton(label: [ChatInputRun(text: "Go")], action: .url("https://telegram.org")))
+        attributes.entity = .button(ChatInputButton(label: [ChatInputRun(text: "Go")], action: .url("https://rudy.chat")))
         let content = ChatInputContent(blocks: [.paragraph(ChatInputParagraph(style: .body, runs: [
             ChatInputRun(text: "before "),
             ChatInputRun(text: "\u{FFFC}", attributes: attributes),

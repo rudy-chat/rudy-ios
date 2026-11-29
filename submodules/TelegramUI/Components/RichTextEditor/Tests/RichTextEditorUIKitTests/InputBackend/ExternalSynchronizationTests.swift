@@ -157,7 +157,7 @@ final class ExternalSynchronizationTests: XCTestCase {
         let (v, spy) = spyCanvas()
         v.setSelectionForTesting(anchor: v.boxes[0].textStart, head: v.boxes[0].textStart + 3)
         spy.reset()
-        v.setLink("https://telegram.org")
+        v.setLink("https://rudy.chat")
         _ = assertOneChange(spy, reason: .formatting, policy: .preserveIfRebasable, "setLink")
     }
 
@@ -416,7 +416,7 @@ final class ExternalSynchronizationTests: XCTestCase {
         // from `applyCharacterToggle` even though both wrap an `editing { }`.
         let (l, linkCount) = countingCanvas()
         l.setSelectionForTesting(anchor: l.boxes[0].textStart, head: l.boxes[0].textStart + 3)
-        l.setLink("https://telegram.org")
+        l.setLink("https://rudy.chat")
         XCTAssertEqual(linkCount(), 1, "setLink: `editing`'s tail, and no other")
 
         let (u, undoCount) = countingCanvas()

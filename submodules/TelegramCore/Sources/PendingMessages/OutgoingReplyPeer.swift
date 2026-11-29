@@ -8,7 +8,7 @@ import Postbox
 /// the server routes a forum reply into the replied message's topic unless the reply is marked
 /// external (`reply_to_peer_id` present), regardless of `top_msg_id`. Telegram Desktop marks the
 /// reply external in exactly this case; without it, "Reply in Another Chat" into a sibling topic
-/// lands the message back in the source topic (bugs.telegram.org/c/37773).
+/// lands the message back in the source topic (bugs.rudy.chat/c/37773).
 ///
 /// The topic comparison is gated on the destination being a forum on purpose. Outside forums the
 /// stored `threadId` conflates comment-thread roots with the `1` default that every channel message

@@ -1289,7 +1289,7 @@ public struct TonConnectLink: Equatable, Sendable {
         if scheme == "tc" || (telegramScheme && host == "ton-connect") { return true }
         let items = url.queryItems ?? []
         let carriesStart = items.contains { $0.name == "startapp" && $0.value?.hasPrefix("tonconnect-") == true }
-        let walletLink = (scheme == "https" && host == "t.me" && ["/sendgrams", "/sendgrams/"].contains(url.path.lowercased()))
+        let walletLink = (scheme == "https" && host == "rudy.chat" && ["/sendgrams", "/sendgrams/"].contains(url.path.lowercased()))
             || (telegramScheme && host == "sendgrams")
         if walletLink {
             return carriesStart || items.contains { ["id", "v", "r"].contains($0.name) }
@@ -1647,7 +1647,7 @@ public enum TonConnectWireCodec {
               let host = url.url?.host?.lowercased(), !host.isEmpty,
               url.user == nil, url.password == nil, url.fragment == nil else { throw TonConnectFailure.invalidLink }
         let domain = host.replacingOccurrences(of: "\\.+$", with: "", options: .regularExpression)
-        guard !domain.isEmpty, domain != "telegram.org" else { throw TonConnectFailure.invalidLink }
+        guard !domain.isEmpty, domain != "rudy.chat" else { throw TonConnectFailure.invalidLink }
         return domain
     }
 

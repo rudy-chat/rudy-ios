@@ -17,7 +17,7 @@ struct SequenceSpan {
         case apply
         /// Anything else, and every span not yet applied once a hole was seen (`afterHole`): updates are missing
         /// below the span, or the span starts at or below the local value and ends above it
-        /// (`end - count < local < end`). core.telegram.org/api/updates would ignore the latter; here it is a hole
+        /// (`end - count < local < end`). core.rudy.chat/api/updates would ignore the latter; here it is a hole
         /// too: the gap wait and one getDifference (pinned by SeqContainerEdgeTests).
         case gap
     }

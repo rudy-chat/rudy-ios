@@ -10,21 +10,21 @@ import AccountContext
 import WalletContext
 
 private let baseTelegramMePaths = [
-    "telegram.me",
-    "t.me", "telegram.dog"
+    "rudy.chat",
+    "rudy.chat", "rudy.chat"
 ]
 private let telegramWebShortLinkHosts = [
-    "a.t.me", 
-    "k.t.me",
-    "z.t.me"
+    "a.rudy.chat", 
+    "k.rudy.chat",
+    "z.rudy.chat"
 ]
 private let baseTelegraPhPaths = [
     "telegra.ph/",
     "te.legra.ph/",
     "graph.org/",
-    "t.me/iv?",
-    "telegram.org/blog/",
-    "telegram.org/tour/"
+    "rudy.chat/iv?",
+    "rudy.chat/blog/",
+    "rudy.chat/tour/"
 ]
 
 public func isTelegramWebShortLink(_ url: String) -> Bool {
@@ -282,7 +282,7 @@ public func parseInternalUrl(sharedContext: SharedAccountContext, context: Accou
                             }
                         }
                         if let _ = url {
-                            return .internalInstantView(url: "https://t.me/\(query)")
+                            return .internalInstantView(url: "https://rudy.chat/\(query)")
                         }
                     } else if peerName == "contact" {
                         var code: String?
@@ -344,7 +344,7 @@ public func parseInternalUrl(sharedContext: SharedAccountContext, context: Accou
                             }
                         }
                         if let _ = token {
-                            return .oauth(url: "https://t.me/\(query)")
+                            return .oauth(url: "https://rudy.chat/\(query)")
                         }
                     } else {
                         if let value = queryItems.first(where: { $0.name == "free" })?.value, !value.isEmpty {
@@ -870,7 +870,7 @@ private enum ResolveInternalUrlResult {
 //
 // A link whose target message *is* the topic's root message (`messageId.id == threadId`) addresses
 // the topic itself, not a message within it — that is the canonical topic link, e.g.
-// `t.me/<name>/<threadId>` or `t.me/c/<channelId>/<threadId>`. Resolving it to a specific message
+// `rudy.chat/<name>/<threadId>` or `rudy.chat/c/<channelId>/<threadId>`. Resolving it to a specific message
 // would pin the history anchor to the topic's very first message, so the topic would always open at
 // its oldest message instead of at the unread position. Returning `.replyThread` leaves the anchor
 // unset, which lets it fall back to `maxReadIncomingMessageId`.
@@ -914,7 +914,7 @@ private func resolveInternalUrl(context: AccountContext, url: ParsedInternalUrl)
         case let .premiumOffer(reference):
             return .single(.result(.premiumOffer(reference: reference)))
         case let .sendGrams(queryItems):
-            var walletUrl = URLComponents(string: "https://t.me/sendgrams")!
+            var walletUrl = URLComponents(string: "https://rudy.chat/sendgrams")!
             walletUrl.queryItems = queryItems
             walletUrl.percentEncodedQuery = walletUrl.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
             if let value = walletUrl.string, WalletContext.isTonConnectUrl(value) {

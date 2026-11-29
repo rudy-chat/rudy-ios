@@ -9,7 +9,7 @@ import TelegramCore
 final class RichTextButtonTests: XCTestCase {
     private let sample = RichText.textButton(InstantPageButton(
         text: .plain("Open"),
-        action: .url("https://t.me"),
+        action: .url("https://rudy.chat"),
         color: .primary
     ))
 

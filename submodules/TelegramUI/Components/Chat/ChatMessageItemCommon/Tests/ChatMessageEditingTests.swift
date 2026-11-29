@@ -40,7 +40,7 @@ final class ChatMessageEditingTests: XCTestCase {
         return canEditMessage(accountPeerId: accountPeerIdForTests, limitsConfiguration: self.limits, message: message)
     }
 
-    // bugs.telegram.org/c/17782
+    // bugs.rudy.chat/c/17782
     func testAnonymousAdminWithoutPinRightCanEditOwnRecentMessage() {
         let group = self.makeGroup(adminRights: [.canDeleteMessages, .canBeAnonymous])
         let message = self.makeAnonymousMessage(in: group, timestamp: self.recentTimestamp, isOutgoing: true)

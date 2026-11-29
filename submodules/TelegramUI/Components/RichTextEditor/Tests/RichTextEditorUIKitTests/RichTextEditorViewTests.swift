@@ -166,7 +166,7 @@ final class RichTextEditorViewTests: XCTestCase {
             .paragraph(ParagraphBlock(id: BlockID("p\($0)"), runs: [TextRun(text: "Line \($0)")]))
         }
         blocks.append(.buttonRow(ButtonRowBlock(id: BlockID("row"), buttons: [
-            ButtonRef(label: [TextRun(text: "Open")], action: .url("https://telegram.org"))
+            ButtonRef(label: [TextRun(text: "Open")], action: .url("https://rudy.chat"))
         ])))
         editor.document = Document(blocks: blocks)
         let margins = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
@@ -181,7 +181,7 @@ final class RichTextEditorViewTests: XCTestCase {
     func test_documentStartingWithAButtonRow_scrollContentCoversEveryBlock() {
         let editor = RichTextEditorView(frame: CGRect(x: 0, y: 0, width: 320, height: 400))
         var blocks: [Block] = [.buttonRow(ButtonRowBlock(id: BlockID("row"), buttons: [
-            ButtonRef(label: [TextRun(text: "Open")], action: .url("https://telegram.org"))
+            ButtonRef(label: [TextRun(text: "Open")], action: .url("https://rudy.chat"))
         ]))]
         blocks += (0..<30).map {
             .paragraph(ParagraphBlock(id: BlockID("p\($0)"), runs: [TextRun(text: "Line \($0)")]))
@@ -200,7 +200,7 @@ final class RichTextEditorViewTests: XCTestCase {
         let editor = RichTextEditorView(frame: CGRect(x: 0, y: 0, width: 320, height: 400))
         func row(_ id: String) -> Block {
             .buttonRow(ButtonRowBlock(id: BlockID(id), buttons: [
-                ButtonRef(label: [TextRun(text: "Open")], action: .url("https://telegram.org"))
+                ButtonRef(label: [TextRun(text: "Open")], action: .url("https://rudy.chat"))
             ]))
         }
         var blocks: [Block] = (0..<30).map {

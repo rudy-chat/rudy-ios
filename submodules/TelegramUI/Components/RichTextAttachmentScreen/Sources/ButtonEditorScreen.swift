@@ -35,7 +35,7 @@ private let buttonCopyTextInputTag = GenericComponentViewTag()
 
 /// The action kinds the sheet authors. A profile button names a USER only: the schema has no chat or
 /// channel profile type (`inlineButtonTypeUserProfile` carries a `user_id`); a chat is reached through a
-/// URL button with its t.me link.
+/// URL button with its rudy.chat link.
 private enum ButtonActionChoice: CaseIterable {
     case url
     case copyText

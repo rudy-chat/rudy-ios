@@ -1,6 +1,6 @@
 #import <Foundation/Foundation.h>
 
-// MTProto quick acknowledgements (https://core.telegram.org/mtproto/mtproto-transports#quick-ack).
+// MTProto quick acknowledgements (https://core.rudy.chat/mtproto/mtproto-transports#quick-ack).
 //
 // The token is the first 32 bits of msg_key_large = SHA256(auth_key[88+x..+32] ‖ plaintext),
 // read little-endian, with the most significant bit set so it cannot be mistaken for a

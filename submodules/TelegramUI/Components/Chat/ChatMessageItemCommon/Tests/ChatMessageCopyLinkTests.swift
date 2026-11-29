@@ -5,7 +5,7 @@ import ChatMessageItemCommon
 
 /// Copy Link in a message's context menu. A channel's direct messages are a separate channel (a
 /// monoforum) linked to the main channel, and only the main channel's admins who manage direct
-/// messages are offered a link there: it is a `t.me/c/` link that nobody else can open.
+/// messages are offered a link there: it is a `rudy.chat/c/` link that nobody else can open.
 final class ChatMessageCopyLinkTests: XCTestCase {
     private let mainChannelId: Int64 = 100
     private let directMessagesId: Int64 = 101
@@ -92,11 +92,11 @@ final class ChatMessageCopyLinkTests: XCTestCase {
 
     func testDirectMessagesLinkUsesExportedLink() {
         let messageId = MessageId(peerId: self.makeDirectMessages().id, namespace: Namespaces.Message.Cloud, id: 42)
-        XCTAssertEqual(directMessagesMessageLink(exportedLink: "https://t.me/c/101/42?single", messageId: messageId), "https://t.me/c/101/42?single")
+        XCTAssertEqual(directMessagesMessageLink(exportedLink: "https://rudy.chat/c/101/42?single", messageId: messageId), "https://rudy.chat/c/101/42?single")
     }
 
     func testDirectMessagesLinkFallsBackToPrivateChannelLink() {
         let messageId = MessageId(peerId: self.makeDirectMessages().id, namespace: Namespaces.Message.Cloud, id: 42)
-        XCTAssertEqual(directMessagesMessageLink(exportedLink: nil, messageId: messageId), "https://t.me/c/101/42")
+        XCTAssertEqual(directMessagesMessageLink(exportedLink: nil, messageId: messageId), "https://rudy.chat/c/101/42")
     }
 }

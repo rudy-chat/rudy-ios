@@ -106,7 +106,7 @@ final class DocumentFragmentAtomAndPartialItemTests: XCTestCase {
     // MARK: atoms as plain text
 
     func test_plainText_takesAnAtomsText() {
-        let button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://t.me"))
+        let button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))
         let runs = [TextRun(text: "a "), emojiRun(), TextRun(text: " "), emojiRun(alt: nil),
                     TextRun(text: "\u{FFFC}", attributes: CharacterAttributes(button: button)),
                     TextRun(text: "x^2", attributes: CharacterAttributes(formula: "x^2"))]

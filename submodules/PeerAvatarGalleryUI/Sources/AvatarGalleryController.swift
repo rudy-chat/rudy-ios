@@ -297,7 +297,7 @@ public func initialAvatarGalleryEntries(account: Account, engine: TelegramEngine
 /// that photo in the list with a copy under a new id and makes the copy the current photo. So the
 /// current photo is looked up in the list and moved to the front rather than assumed to be first.
 /// Drawing it over whatever the list starts with showed it twice and hid that photo
-/// (bugs.telegram.org/c/15276). A current photo the list is known not to contain (the list stops at
+/// (bugs.rudy.chat/c/15276). A current photo the list is known not to contain (the list stops at
 /// 100, or the record is stale) gets a slot of its own for the same reason.
 ///
 /// A personal photo, one the viewer set for a contact, is never in the contact's list. It takes the

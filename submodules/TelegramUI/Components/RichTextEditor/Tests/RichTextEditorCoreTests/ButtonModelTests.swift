@@ -10,7 +10,7 @@ final class ButtonModelTests: XCTestCase {
     func testButtonRefRoundTripsThroughJSON() throws {
         let button = ButtonRef(
             label: [TextRun(text: "Open site", attributes: CharacterAttributes(bold: true))],
-            action: .url("https://telegram.org"),
+            action: .url("https://rudy.chat"),
             color: .danger,
             isLink: true
         )
@@ -85,14 +85,14 @@ final class ButtonModelTests: XCTestCase {
     func testPastedUnsupportedActionBecomesDisabled() {
         let row = ButtonRowBlock(id: BlockID.generate(),
                                  buttons: [ButtonRef(label: [TextRun(text: "Cb")], action: unsupported()),
-                                           ButtonRef(label: [TextRun(text: "Go")], action: .url("https://telegram.org"))],
+                                           ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))],
                                  alignment: .justify)
         guard case let .buttonRow(converted) = Document(blocks: [.buttonRow(row)])
             .convertingUnsupportedButtonActions().blocks.first else {
             return XCTFail("expected a button row")
         }
         XCTAssertEqual(converted.buttons[0].action, .disabled)
-        XCTAssertEqual(converted.buttons[1].action, .url("https://telegram.org"), "a URL action is untouched")
+        XCTAssertEqual(converted.buttons[1].action, .url("https://rudy.chat"), "a URL action is untouched")
     }
 
     /// Inline pills convert too, and everything else about the button survives.

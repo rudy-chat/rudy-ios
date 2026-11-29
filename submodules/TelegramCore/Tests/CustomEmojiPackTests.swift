@@ -5,7 +5,7 @@ import SwiftSignalKit
 
 /// The pack an emoji status comes from, which a tap on the status waits for before it opens
 /// the Premium screen. A pack its owner deleted never loads, and an answer that waits for a
-/// loaded pack leaves the tap doing nothing (bugs.telegram.org/c/62283).
+/// loaded pack leaves the tap doing nothing (bugs.rudy.chat/c/62283).
 final class CustomEmojiPackTests: XCTestCase {
     private func emojiFile(packReference: StickerPackReference?) -> TelegramMediaFile {
         return TelegramMediaFile(

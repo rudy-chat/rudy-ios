@@ -36,14 +36,14 @@ final class EngineLinkTests: XCTestCase {
 
     func test_settingALinkIsReadableBack() {
         selectAll()
-        editor.setLink("https://telegram.org")
-        XCTAssertEqual(editor.currentLink(), "https://telegram.org",
+        editor.setLink("https://rudy.chat")
+        XCTAssertEqual(editor.currentLink(), "https://rudy.chat",
                        "a link set over the selection must read back from that selection")
     }
 
     func test_removingALinkClearsIt() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         selectAll()
         editor.removeLink()
         XCTAssertNil(editor.currentLink(), "removeLink must clear the URL, not blank it")
@@ -53,11 +53,11 @@ final class EngineLinkTests: XCTestCase {
     /// otherwise it is invisible to everything downstream (send, draft, markdown).
     func test_aLinkReachesTheDocument() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         guard case let .paragraph(paragraph) = editor.document.blocks[0] else {
             return XCTFail("expected a paragraph")
         }
-        XCTAssertTrue(paragraph.runs.contains { $0.attributes.link == "https://telegram.org" },
+        XCTAssertTrue(paragraph.runs.contains { $0.attributes.link == "https://rudy.chat" },
                       "the link did not survive the round-trip into Document")
     }
 
@@ -68,10 +68,10 @@ final class EngineLinkTests: XCTestCase {
         selectAll()
         editor.toggleBold()
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
 
         XCTAssertEqual(editor.currentInlineTraits().bold, .on, "bolding was lost when the link landed")
-        XCTAssertEqual(editor.currentLink(), "https://telegram.org", "the link was lost")
+        XCTAssertEqual(editor.currentLink(), "https://rudy.chat", "the link was lost")
     }
 
     /// A link's colour and underline are DISPLAY, derived by the style contributor, and must not be
@@ -80,7 +80,7 @@ final class EngineLinkTests: XCTestCase {
     /// on their way to being rendered and never reaches the document.
     func test_theModelCarriesTheURLAndNotItsDisplayStyling() {
         selectAll()
-        editor.setLink("https://telegram.org")
+        editor.setLink("https://rudy.chat")
         guard case let .paragraph(paragraph) = editor.document.blocks[0] else {
             return XCTFail("expected a paragraph")
         }

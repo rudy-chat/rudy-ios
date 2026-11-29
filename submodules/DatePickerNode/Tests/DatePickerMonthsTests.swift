@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import DatePickerNode
 
-/// The month pages of `DatePickerNode` and the page it shows (bugs.telegram.org/c/63155).
+/// The month pages of `DatePickerNode` and the page it shows (bugs.rudy.chat/c/63155).
 ///
 /// The message-search calendar and Format Date allow any date from 1970, so their month list
 /// crosses every historical clock change of the user's time zone. In the Soviet zones clocks

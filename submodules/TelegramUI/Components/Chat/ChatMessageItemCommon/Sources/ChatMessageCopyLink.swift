@@ -6,7 +6,7 @@ public enum ChatMessageCopyLinkKind: Equatable {
     /// A supergroup message or a channel post: the link the server exports for it.
     case channelMessage
     /// A message in a channel's direct messages. These are a separate channel (a monoforum) without a
-    /// username, so the link is always a private `t.me/c/` one, which only those who see the conversation
+    /// username, so the link is always a private `rudy.chat/c/` one, which only those who see the conversation
     /// (the channel's admins and the user on the other side) can open.
     case directMessages
 }
@@ -31,10 +31,10 @@ public func chatMessageCopyLinkKind(message: EngineRawMessage) -> ChatMessageCop
 
 /// The link Copy Link copies for a message in a channel's direct messages: the one
 /// `channels.exportMessageLink` returns or, when the server returns none, the private link to the
-/// message, which `t.me/c/` resolution opens in its conversation.
+/// message, which `rudy.chat/c/` resolution opens in its conversation.
 public func directMessagesMessageLink(exportedLink: String?, messageId: EngineMessage.Id) -> String {
     if let exportedLink {
         return exportedLink
     }
-    return "https://t.me/c/\(messageId.peerId.id._internalGetInt64Value())/\(messageId.id)"
+    return "https://rudy.chat/c/\(messageId.peerId.id._internalGetInt64Value())/\(messageId.id)"
 }

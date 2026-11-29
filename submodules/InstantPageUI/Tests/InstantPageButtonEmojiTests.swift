@@ -48,7 +48,7 @@ func makeBodyTextEmojiPlaceholder(font: UIFont, fileId: Int64) -> NSAttributedSt
 let testButtonLabelFont: UIFont = UIFont.systemFont(ofSize: 15.0, weight: .medium)
 
 func makeTestButton() -> InstantPageButton {
-    return InstantPageButton(text: .plain("Buy"), action: .url("https://telegram.org"), color: nil)
+    return InstantPageButton(text: .plain("Buy"), action: .url("https://rudy.chat"), color: nil)
 }
 
 func makeTestLabel(_ pieces: [NSAttributedString]) -> NSAttributedString {

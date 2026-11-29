@@ -15,11 +15,11 @@ final class ChatInterfaceStatePersistenceTests: XCTestCase {
     }
 
     func testDismissedLinkPreviewsSurviveReopeningTheChat() throws {
-        let state = ChatInterfaceState().withUpdatedComposeDisableUrlPreviews(["https://okinawaguide.org/", "https://telegram.org/"])
+        let state = ChatInterfaceState().withUpdatedComposeDisableUrlPreviews(["https://okinawaguide.org/", "https://rudy.chat/"])
 
         let restored = self.reopened(try EngineEncoder.encode(state))
 
-        XCTAssertEqual(restored.composeDisableUrlPreviews, ["https://okinawaguide.org/", "https://telegram.org/"])
+        XCTAssertEqual(restored.composeDisableUrlPreviews, ["https://okinawaguide.org/", "https://rudy.chat/"])
     }
 
     /// Every version since 2023-10 reads the list from "dupl" first, so writing it there is what

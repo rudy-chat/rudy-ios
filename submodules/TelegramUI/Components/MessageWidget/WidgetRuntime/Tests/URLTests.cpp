@@ -15,9 +15,9 @@ const char* const kErr = "window.err = f => { try { return f() } catch (e) { ret
 
 WR_TEST(testParse) {
     HostEnv env;
-    CHECK_EQ(env.eval("const u = new URL('https://t.me/path?a=1&b=two#h');"
+    CHECK_EQ(env.eval("const u = new URL('https://rudy.chat/path?a=1&b=two#h');"
                       "[u.href, u.protocol, u.hostname, u.host, u.port, u.pathname, u.search, u.hash, u.origin, u.searchParams.get('b')].join('|')"),
-             std::string("https://t.me/path?a=1&b=two#h|https:|t.me|t.me||/path|?a=1&b=two|#h|https://t.me|two"));
+             std::string("https://rudy.chat/path?a=1&b=two#h|https:|rudy.chat|rudy.chat||/path|?a=1&b=two|#h|https://rudy.chat|two"));
     CHECK_EQ(env.eval("[new URL('HTTPS://EXAMPLE.org:443/a/./b/../c').href, new URL('https://h.example').href, new URL('  https://h.example/x  ').href,"
                       " new URL('ht\\ttps://h.ex\\nample/').href].join('|')"),
              std::string("https://example.org/a/c|https://h.example/|https://h.example/x|https://h.example/"));

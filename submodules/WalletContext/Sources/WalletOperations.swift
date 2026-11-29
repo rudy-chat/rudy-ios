@@ -49,7 +49,7 @@ func withWalletOwnershipProofRequest<Value>(
             try validate()
             let startedAt = ProcessInfo.processInfo.systemUptime
             let challenge = try await challenge()
-            guard challenge.domain == "telegram.org", challenge.timestamp > 0 else {
+            guard challenge.domain == "rudy.chat", challenge.timestamp > 0 else {
                 throw WalletContext.WalletError.proofInvalid
             }
             guard challenge.expires > challenge.timestamp else { throw WalletContext.WalletError.proofExpired }
@@ -270,7 +270,7 @@ public extension WalletContext {
             return .single(recipient)
         }
         let lowercaseValue = value.lowercased()
-        guard (lowercaseValue.hasSuffix(".ton") || lowercaseValue.hasSuffix(".t.me")),
+        guard (lowercaseValue.hasSuffix(".ton") || lowercaseValue.hasSuffix(".rudy.chat")),
               !value.unicodeScalars.contains(where: CharacterSet.whitespacesAndNewlines.contains) else {
             return .single(nil)
         }

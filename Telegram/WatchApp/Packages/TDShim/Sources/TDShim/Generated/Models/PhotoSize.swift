@@ -22,7 +22,7 @@ public struct PhotoSize: Codable, Equatable, Hashable {
     /// Sizes of progressive JPEG file prefixes, which can be used to preliminarily show the image; in bytes
     public let progressiveSizes: [Int]
 
-    /// Image type (see https://core.telegram.org/constructor/photoSize)
+    /// Image type (see https://core.rudy.chat/constructor/photoSize)
     public let type: String
 
     /// Image width

@@ -273,7 +273,7 @@ final class MarkedStateAuthorityTests: XCTestCase {
             compose(v, "ab")
             XCTAssertNotNil(v.inputBackend.markedRange, "control")
             v.setSelectionForTesting(anchor: v.boxes[0].textStart, head: v.boxes[0].textStart + 3)
-            v.setLink("https://telegram.org")
+            v.setLink("https://rudy.chat")
             XCTAssertNil(v.inputBackend.markedRange)
         }
         XCTAssertEqual(violations, [])

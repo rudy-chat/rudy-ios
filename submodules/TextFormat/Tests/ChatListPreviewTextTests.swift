@@ -22,7 +22,7 @@ final class ChatListPreviewTextTests: XCTestCase {
     func testPreviewDropsLinksMentionsCodeAndQuotes() {
         let dropped = [
             MessageTextEntity(range: 0 ..< 1, type: .Url),
-            MessageTextEntity(range: 1 ..< 2, type: .TextUrl(url: "https://telegram.org")),
+            MessageTextEntity(range: 1 ..< 2, type: .TextUrl(url: "https://rudy.chat")),
             MessageTextEntity(range: 2 ..< 3, type: .Mention),
             MessageTextEntity(range: 3 ..< 4, type: .Hashtag),
             MessageTextEntity(range: 4 ..< 5, type: .Code),

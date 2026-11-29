@@ -11,7 +11,7 @@ import UIKit
 final class ButtonRowBoxTests: XCTestCase {
     private func makeRow(_ labels: [String], alignment: ButtonRowAlignment = .justify) -> ButtonRowBlock {
         ButtonRowBlock(id: BlockID.generate(),
-                       buttons: labels.map { ButtonRef(label: [TextRun(text: $0)], action: .url("https://telegram.org")) },
+                       buttons: labels.map { ButtonRef(label: [TextRun(text: $0)], action: .url("https://rudy.chat")) },
                        alignment: alignment)
     }
 
@@ -223,7 +223,7 @@ final class ButtonRowBoxTests: XCTestCase {
     /// so that its label can carry a live custom emoji too.
     func test_inlineButton_isHostedAsAPillView() {
         var attributes = CharacterAttributes.plain
-        attributes.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://telegram.org"))
+        attributes.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))
         let canvas = realizedCanvas([.paragraph(ParagraphBlock(id: BlockID.generate(), style: .body, runs: [
             TextRun(text: "tap "),
             TextRun(text: "\u{FFFC}", attributes: attributes),
@@ -374,7 +374,7 @@ final class ButtonRowBoxTests: XCTestCase {
 
         // An inline pill.
         var attributes = CharacterAttributes.plain
-        attributes.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://telegram.org"))
+        attributes.button = ButtonRef(label: [TextRun(text: "Go")], action: .url("https://rudy.chat"))
         let inlineView = makeView(with: [.paragraph(ParagraphBlock(id: BlockID.generate(), style: .body,
                                                                   runs: [TextRun(text: "\u{FFFC}", attributes: attributes)]))])
         var inlineKind: Bool?
@@ -639,7 +639,7 @@ final class ButtonRowBoxTests: XCTestCase {
     /// The justified path used to clear `padding + reserve` per side where only the LARGER of the two is
     /// occupied, costing a badge-bearing label ~36pt of ink for nothing. The clearance is now the max.
     func test_theBadgeReserveDoesNotStackOnTopOfThePadding() {
-        let button = ButtonRef(label: [TextRun(text: "Open")], action: .url("https://telegram.org"))
+        let button = ButtonRef(label: [TextRun(text: "Open")], action: .url("https://rudy.chat"))
         let metrics = RichTextButtonMetrics.default
         // A column sized so the label fits with the badge cleared, but NOT if the two stacked.
         let columnWidth = metrics.blockIconReserve * 2.0 + metrics.blockHorizontalPadding * 2.0 + 30.0

@@ -51,8 +51,8 @@ WR_TEST(testOpenLinkRejectsWhatTheRulesRefuse) {
     HostEnv env;
     env.eval(kThrows);
     CHECK_EQ(env.eval("const pad = n => 'https://example.org/' + 'a'.repeat(n - 20);"
-                      "['http://example.org/', 'javascript:alert(1)', 'https://user:pw@example.org/', 'https://t.me/telegram',"
-                      " 'https://sub.telegram.dog/x', 'example.org', 'tg://resolve?domain=telegram', pad(257), 'https://exa mple.org/',"
+                      "['http://example.org/', 'javascript:alert(1)', 'https://user:pw@example.org/', 'https://rudy.chat/telegram',"
+                      " 'https://sub.rudy.chat/x', 'example.org', 'tg://resolve?domain=telegram', pad(257), 'https://exa mple.org/',"
                       " 'https://example.org/a b', 'https://example.org/%zz', 'https://example.org/<', 'https://example.org:99999/',"
                       " 'https://example.org:/', 'https://-a.org/', 'https://a..org/', 'https:///x', 'https://ex\\u212Aample.org/',"
                       " 'https://example.org/\\ud800', 42, undefined, { toString() { return 'https://example.org/' } }]"
@@ -66,11 +66,11 @@ WR_TEST(testOpenLinkRejectsWhatTheRulesRefuse) {
 WR_TEST(testOpenTelegramLinkTakesOnlyTelegramHosts) {
     HostEnv env;
     env.eval(kThrows);
-    CHECK_EQ(env.eval("['https://t.me/telegram', 'https://telegram.me/x?start=1', 'https://T.ME/Path', 'https://sub.t.me/',"
-                      " 'https://telegram.dog/a']"
+    CHECK_EQ(env.eval("['https://rudy.chat/telegram', 'https://rudy.chat/x?start=1', 'https://T.ME/Path', 'https://sub.rudy.chat/',"
+                      " 'https://rudy.chat/a']"
                       ".filter(u => throwsType(u => TelegramWidget.openTelegramLink(u), u)).length"),
              std::string("0"));
-    CHECK_EQ(env.eval("['https://example.org/', 'tg://resolve?domain=telegram', 'http://t.me/x', 'https://t.me.example.org/',"
+    CHECK_EQ(env.eval("['https://example.org/', 'tg://resolve?domain=telegram', 'http://rudy.chat/x', 'https://rudy.chat.example.org/',"
                       " 'https://nott.me/']"
                       ".filter(u => !throwsType(u => TelegramWidget.openTelegramLink(u), u)).length"),
              std::string("0"));
@@ -92,7 +92,7 @@ WR_TEST(testTheHostGetsTheNormalisedUrl) {
 /// One press unlocks one call, shared by both methods; outside a press a valid call is dropped with a diagnostic.
 WR_TEST(testOnePressUnlocksOneCall) {
     RenderEnv env(page("<button id=t>b</button>",
-                       "t.onclick = () => { TelegramWidget.openLink('https://example.org/1'); TelegramWidget.openTelegramLink('https://t.me/2');"
+                       "t.onclick = () => { TelegramWidget.openLink('https://example.org/1'); TelegramWidget.openTelegramLink('https://rudy.chat/2');"
                        " TelegramWidget.openLink('https://example.org/3'); };"
                        "TelegramWidget.openLink('https://example.org/boot');"));
     CHECK(env.env().host().bridgeCalls.empty());
@@ -152,7 +152,7 @@ WR_TEST(testAHiddenWidgetAndTheDiagnosticCap) {
 WR_TEST(testLinksRouteByHost) {
     for (const auto& [href, call] : std::vector<std::pair<std::string, std::string>>{
              {"https://example.org/a", "openLink [\"https://example.org/a\"]"},
-             {" https://T.me/x ", "openTelegramLink [\"https://t.me/x\"]"},
+             {" https://T.me/x ", "openTelegramLink [\"https://rudy.chat/x\"]"},
              {"http://example.org/", "navigation-blocked"},
              {"javascript:void 0", "navigation-blocked"},
              {"/relative", "navigation-blocked"},
@@ -172,9 +172,9 @@ WR_TEST(testLinksRouteByHost) {
 /// window.open takes the same route (from a press) and returns null.
 WR_TEST(testWindowOpenRoutesAndReturnsNull) {
     RenderEnv env(page("<button id=t>b</button>",
-                       "t.onclick = () => log.push(window.open('https://t.me/s'), window.open('http://x/'), window.open());"));
+                       "t.onclick = () => log.push(window.open('https://rudy.chat/s'), window.open('http://x/'), window.open());"));
     tapAt(env);
-    const Calls expected = {{"openTelegramLink", "[\"https://t.me/s\"]"}};
+    const Calls expected = {{"openTelegramLink", "[\"https://rudy.chat/s\"]"}};
     CHECK(env.env().host().bridgeCalls == expected);
     CHECK_EQ(env.env().eval("log.map(String).join()"), std::string("null,null,null"));
     CHECK_EQ(diagnosticsOf(env.env().host(), "navigation-blocked"), size_t(1));

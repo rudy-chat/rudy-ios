@@ -29,11 +29,11 @@ final class InstantPageLinkStyleButtonTests: XCTestCase {
     /// A `.url` action must become an ordinary link — same attribute every other link in the page
     /// uses — so it inherits the long-press menu and the concealed-URL confirmation for free.
     func testUrlActionBecomesAnOrdinaryLink() {
-        let result = attributedStringForRichText(linkButton(action: .url("https://telegram.org")), styleStack: makeParagraphStyleStack())
+        let result = attributedStringForRichText(linkButton(action: .url("https://rudy.chat")), styleStack: makeParagraphStyleStack())
 
         XCTAssertEqual(result.string, "Open")
         let url = attribute(result, TelegramTextAttributes.URL) as? InstantPageUrlItem
-        XCTAssertEqual(url?.url, "https://telegram.org")
+        XCTAssertEqual(url?.url, "https://rudy.chat")
         XCTAssertNil(attribute(result, InstantPageButtonActionAttribute))
         XCTAssertNil(attribute(result, InstantPageInlineButtonAttribute))
     }
@@ -68,7 +68,7 @@ final class InstantPageLinkStyleButtonTests: XCTestCase {
     /// inverse of a pill, which pushes its own 15pt medium face.
     func testLinkButtonInheritsParagraphTypography() {
         let plain = attributedStringForRichText(.plain("Open"), styleStack: makeParagraphStyleStack())
-        let link = attributedStringForRichText(linkButton(action: .url("https://telegram.org")), styleStack: makeParagraphStyleStack())
+        let link = attributedStringForRichText(linkButton(action: .url("https://rudy.chat")), styleStack: makeParagraphStyleStack())
 
         let plainFont = plain.attribute(.font, at: 0, effectiveRange: nil) as? UIFont
         let linkFont = link.attribute(.font, at: 0, effectiveRange: nil) as? UIFont
@@ -154,7 +154,7 @@ final class InstantPageLinkStyleButtonTests: XCTestCase {
     /// Same for a `.url` action, which returns before the button attribute is stamped.
     func testEmojiOnlyUrlLinkButtonDropsTheAutomaticUnderline() {
         let result = attributedStringForRichText(
-            .textButton(InstantPageButton(text: .textCustomEmoji(fileId: 1, alt: "x"), action: .url("https://telegram.org"), color: nil, isLink: true)),
+            .textButton(InstantPageButton(text: .textCustomEmoji(fileId: 1, alt: "x"), action: .url("https://rudy.chat"), color: nil, isLink: true)),
             styleStack: makeAccentEqualsTextStyleStack()
         )
         XCTAssertNil(self.underlineStyle(result))

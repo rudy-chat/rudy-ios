@@ -27,7 +27,7 @@ final class NativeCoreTests: MessageWidgetTestCase {
     func testTapRunsAClickAndPermitsOpenLink() {
         let (instance, _) = self.booted(NativeCoreTests.page + "<button id=\"b\" style=\"display:block;width:200px;height:100px\">Open</button><script>"
             + "document.getElementById('b').addEventListener('click', () => { document.getElementById('b').textContent = 'clicked';"
-            + " TelegramWidget.openLink('https://telegram.org/'); TelegramWidget.openLink('https://telegram.org/again'); });"
+            + " TelegramWidget.openLink('https://rudy.chat/'); TelegramWidget.openLink('https://rudy.chat/again'); });"
             + "</script></body></html>")
         var calls: [MessageWidgetInstance.BridgeCall] = []
         instance.onBridge = { call in
@@ -38,15 +38,15 @@ final class NativeCoreTests: MessageWidgetTestCase {
         self.pump(0.05)
         XCTAssertEqual(instance.evaluateForTesting("document.getElementById('b').textContent"), "clicked")
         // One openLink per tap: the second is refused.
-        XCTAssertEqual(calls, [.openLink("https://telegram.org/")])
+        XCTAssertEqual(calls, [.openLink("https://rudy.chat/")])
         XCTAssertTrue(instance.diagnostics.contains { $0.kind == "activation-blocked" })
     }
 
     /// Review Focus 5: a timer's openLink is refused, a timer that is due while a tap is handled included.
     func testBridgeCallsOutsideATapAreRefused() {
         let (instance, _) = self.booted(NativeCoreTests.page + "<div style=\"height:100px\"></div><script>"
-            + "setTimeout(() => TelegramWidget.openLink('https://telegram.org/timeout'), 20);"
-            + "setInterval(() => TelegramWidget.openLink('https://telegram.org/interval'), 1);"
+            + "setTimeout(() => TelegramWidget.openLink('https://rudy.chat/timeout'), 20);"
+            + "setInterval(() => TelegramWidget.openLink('https://rudy.chat/interval'), 1);"
             + "</script></body></html>")
         var calls: [MessageWidgetInstance.BridgeCall] = []
         instance.onBridge = { call in

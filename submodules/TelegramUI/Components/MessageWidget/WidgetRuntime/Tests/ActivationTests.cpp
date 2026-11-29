@@ -95,7 +95,7 @@ WR_TEST(testSubmitIsCancelled) {
 }
 
 WR_TEST(testLinkTapCallsOpenLink) {
-    RenderEnv env(page("<a id=t href=\"https://t.me/x\"><span>go</span></a>"
+    RenderEnv env(page("<a id=t href=\"https://rudy.chat/x\"><span>go</span></a>"
                        "<a href=\"#top\" style=\"position:absolute;left:10px;top:60px;width:100px;height:30px;display:block\">f</a>"
                        "<a href=\"javascript:void 0\" style=\"position:absolute;left:10px;top:110px;width:100px;"
                        "height:30px;display:block\">j</a>"));
@@ -103,7 +103,7 @@ WR_TEST(testLinkTapCallsOpenLink) {
     tapAt(env, 50, 75);
     tapAt(env, 50, 125);
     // SDK v1 §2.5: a Telegram host goes to openTelegramLink (LinksTests has the routes).
-    const std::vector<std::pair<std::string, std::string>> expected = {{"openTelegramLink", "[\"https://t.me/x\"]"}};
+    const std::vector<std::pair<std::string, std::string>> expected = {{"openTelegramLink", "[\"https://rudy.chat/x\"]"}};
     CHECK(env.env().host().bridgeCalls == expected);
     // A canceled click opens nothing.
     CHECK_EQ(env.env().eval("t.onclick = e => e.preventDefault(); 1"), std::string("1"));

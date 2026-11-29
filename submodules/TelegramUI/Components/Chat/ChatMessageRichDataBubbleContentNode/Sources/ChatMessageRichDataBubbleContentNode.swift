@@ -945,7 +945,7 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
                     }
 
                     let presentationThemeIdentity = ObjectIdentifier(item.presentationData.theme.theme)
-                    // Settings ▸ Appearance ▸ Text Size (bugs.telegram.org/c/62776). A rich message is a
+                    // Settings ▸ Appearance ▸ Text Size (bugs.rudy.chat/c/62776). A rich message is a
                     // bubble like any other, so the whole page — fonts and the geometry tuned against them —
                     // scales by the same step a plain bubble's `messageFont` takes. The theme above stays
                     // authored at 17pt; the renderer applies the scale once.

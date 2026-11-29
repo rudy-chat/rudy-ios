@@ -4,9 +4,9 @@ import TelegramCore
 import Emoji
 
 private let whitelistedHosts: Set<String> = Set([
-    "telegram.org",
-    "t.me",
-    "telegram.me",
+    "rudy.chat",
+    "rudy.chat",
+    "rudy.chat",
     "telegra.ph",
     "telesco.pe",
     "fragment.com"

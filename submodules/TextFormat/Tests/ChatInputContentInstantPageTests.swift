@@ -848,7 +848,7 @@ final class ChatInputContentInstantPageTests: XCTestCase {
     func test_buttonRow_survivesTheIdentityRoundTrip() {
         let content = ChatInputContent(blocks: [.buttonRow(ChatInputButtonRow(
             buttons: [
-                ChatInputButton(label: [ChatInputRun(text: "Open")], action: .url("https://telegram.org"), color: .primary, isLink: false),
+                ChatInputButton(label: [ChatInputRun(text: "Open")], action: .url("https://rudy.chat"), color: .primary, isLink: false),
                 ChatInputButton(label: [ChatInputRun(text: "Pay")], action: .payment, color: .danger, isLink: true),
             ],
             alignment: .right
@@ -858,7 +858,7 @@ final class ChatInputContentInstantPageTests: XCTestCase {
 
     func test_inlineButton_survivesTheIdentityRoundTrip() {
         var attributes = ChatInputInlineAttributes()
-        attributes.entity = .button(ChatInputButton(label: [ChatInputRun(text: "Go")], action: .url("https://telegram.org"), color: nil, isLink: true))
+        attributes.entity = .button(ChatInputButton(label: [ChatInputRun(text: "Go")], action: .url("https://rudy.chat"), color: nil, isLink: true))
         let content = ChatInputContent(blocks: [.paragraph(ChatInputParagraph(style: .body, runs: [
             ChatInputRun(text: "tap "),
             ChatInputRun(text: "\u{FFFC}", attributes: attributes),
@@ -881,12 +881,12 @@ final class ChatInputContentInstantPageTests: XCTestCase {
     /// A rich label (bold + a link) must survive inside the button.
     func test_richButtonLabel_survivesTheIdentityRoundTrip() {
         var linkAttributes = ChatInputInlineAttributes()
-        linkAttributes.entity = .url("https://telegram.org")
+        linkAttributes.entity = .url("https://rudy.chat")
         let content = ChatInputContent(blocks: [.buttonRow(ChatInputButtonRow(
             buttons: [ChatInputButton(
                 label: [ChatInputRun(text: "bold", attributes: ChatInputInlineAttributes(bold: true)),
                         ChatInputRun(text: "link", attributes: linkAttributes)],
-                action: .url("https://telegram.org")
+                action: .url("https://rudy.chat")
             )],
             alignment: .left
         ))])
@@ -896,7 +896,7 @@ final class ChatInputContentInstantPageTests: XCTestCase {
     /// The block must actually reach the InstantPage, not merely survive an internal round-trip.
     func test_buttonRow_emitsAPageBlock() {
         let content = ChatInputContent(blocks: [.buttonRow(ChatInputButtonRow(
-            buttons: [ChatInputButton(label: [ChatInputRun(text: "Open")], action: .url("https://telegram.org"), color: nil, isLink: false)],
+            buttons: [ChatInputButton(label: [ChatInputRun(text: "Open")], action: .url("https://rudy.chat"), color: nil, isLink: false)],
             alignment: .left
         ))])
         guard case let .buttonRow(alignment, buttons) = instantPage(from: content).blocks.first else {
@@ -904,7 +904,7 @@ final class ChatInputContentInstantPageTests: XCTestCase {
         }
         XCTAssertEqual(alignment, .left)
         XCTAssertEqual(buttons.count, 1)
-        XCTAssertEqual(buttons[0].action, .url("https://telegram.org"))
+        XCTAssertEqual(buttons[0].action, .url("https://rudy.chat"))
     }
 
     /// And the inline one must reach the page as a `RichText.textButton`, not as its label text.

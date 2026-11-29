@@ -3941,7 +3941,7 @@ public class CameraScreenImpl: ViewController, CameraScreen {
                     }
                     let filteredCodes = codes.filter {
                         let message = $0.message.replacingOccurrences(of: "https://", with: "")
-                        if message.hasPrefix("t.me/c/") || message.hasPrefix("t.me/+") || message.hasPrefix("t.me/contact/") || message.hasPrefix("t.me/") {
+                        if message.hasPrefix("rudy.chat/c/") || message.hasPrefix("rudy.chat/+") || message.hasPrefix("rudy.chat/contact/") || message.hasPrefix("rudy.chat/") {
                             return true
                         } else {
                             return false

@@ -2,7 +2,7 @@ import Foundation
 import TelegramCore
 
 /// Whether a notification has to say which account it was delivered to: more than one is signed
-/// in (bugs.telegram.org/c/18387). Every record not marked logged out counts. The app also leaves
+/// in (bugs.rudy.chat/c/18387). Every record not marked logged out counts. The app also leaves
 /// out a record whose session turns out to be unauthorized when it opens it, which the extension
 /// cannot know without opening every account; such a record counts here until it is marked.
 ///

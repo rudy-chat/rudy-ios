@@ -48,7 +48,7 @@ final class InstantPageInlineAttachmentWrappingTests: XCTestCase {
     }
 
     private func button(_ title: String = "Buy") -> RichText {
-        return .textButton(InstantPageButton(text: .plain(title), action: .url("https://telegram.org"), color: nil))
+        return .textButton(InstantPageButton(text: .plain(title), action: .url("https://rudy.chat"), color: nil))
     }
 
     // NO formula case anywhere in this file, deliberately. `.formula` takes the same placeholder and

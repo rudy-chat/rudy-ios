@@ -85,6 +85,23 @@ def main():
         f.write('\n')
     print('rebuilt', composer)
 
+    # the logo in the middle of QR codes (Share/QrPlaneIcon): 72pt, black on transparent like Telegram's plane
+    qr = os.path.join(ROOT, 'submodules', 'TelegramUI', 'Images.xcassets', 'Share', 'QrPlaneIcon.imageset')
+    for f in glob.glob(os.path.join(qr, '*')):
+        os.remove(f)
+    images = []
+    for scale in (1, 2, 3):
+        side = 72 * scale
+        img = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+        img.putalpha(logo(side, 0.8))
+        name = 'RudyQrLogo@{}x.png'.format(scale)
+        img.save(os.path.join(qr, name), optimize=True)
+        images.append({'filename': name, 'idiom': 'universal', 'scale': '{}x'.format(scale)})
+    with open(os.path.join(qr, 'Contents.json'), 'w') as f:
+        json.dump({'images': images, 'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
+        f.write('\n')
+    print('rebuilt', qr)
+
 
 if __name__ == '__main__':
     main()

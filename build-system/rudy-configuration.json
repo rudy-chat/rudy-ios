@@ -1,0 +1,13 @@
+{
+	"bundle_id": "org.rudy.chat",
+	"api_id": "20402027",
+	"api_hash": "ac546178fb2a946488daa6468e20985a",
+	"team_id": "RUDYCHAT00",
+	"is_internal_build": "false",
+	"is_appstore_build": "true",
+	"appstore_id": "0",
+	"app_specific_url_scheme": "rudy",
+	"premium_iap_product_id": "",
+	"enable_siri": false,
+	"enable_icloud": false
+}

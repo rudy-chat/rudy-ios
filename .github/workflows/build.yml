@@ -1,109 +1,125 @@
-name: CI
+name: iOS build
+
+# Builds Rudy for iOS with Bazel (build-system/Make/Make.py) on a GitHub-hosted Mac.
+#
+# Signing: CI has no Apple account, so it signs with the self-signed fake profiles in build-system/rudy-fake-codesigning
+# (made by build-system/rudy/make_fake_profiles.py). The IPA is therefore unsigned for Apple's purposes: re-sign it
+# (Sideloadly, AltStore, `codesign` with your own profiles) to install it on a device. The simulator build runs in the
+# iOS Simulator on any Mac (unzip, then `xcrun simctl install booted Rudy.app`).
 
 on:
   push:
-    branches: [ master ]
-
+    branches: [ master, 'claude/**' ]
+  pull_request:
   workflow_dispatch:
+    inputs:
+      configuration:
+        description: 'What to build'
+        type: choice
+        options:
+          - release_arm64
+          - debug_sim_arm64
+        default: release_arm64
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-26
+    timeout-minutes: 360
+    env:
+      CONFIGURATION: ${{ inputs.configuration || 'release_arm64' }}
+      # source paths end up in the binary, so the build always runs from the same directory
+      SOURCE_DIR: /Users/Shared/rudy-ios
+      BAZEL_USER_ROOT: /private/var/tmp/_bazel_rudy
+      BAZEL_CACHE_DIR: /Users/Shared/rudy-bazel-cache
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
         with:
-          submodules: 'recursive'
-          fetch-depth: '0'
+          submodules: recursive
+          fetch-depth: 0
 
-      - name: Set active Xcode path
+      - name: Select Xcode
         run: |
-          XCODE_VERSION=$(cat versions.json | python3 -c 'import json,sys;obj=json.load(sys.stdin);print(obj["xcode"]);')
-          sudo xcode-select -s /Applications/Xcode_$XCODE_VERSION.app/Contents/Developer
+          WANTED=$(python3 -c 'import json;print(json.load(open("versions.json"))["xcode"])')
+          echo "versions.json asks for Xcode $WANTED; installed:"
+          ls -d /Applications/Xcode*.app
+          if [ -d "/Applications/Xcode_$WANTED.app" ]; then
+            XCODE="/Applications/Xcode_$WANTED.app"
+          else
+            # the newest installed Xcode; Make.py is told to accept it (--overrideXcodeVersion)
+            XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+            echo "::warning::Xcode $WANTED is not installed on this runner, using $XCODE"
+          fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
 
-      - name: Create canonical source directory
+      - name: Copy the source to its build directory
         run: |
-          set -x
           sudo mkdir -p /Users/Shared
-          cp -R $GITHUB_WORKSPACE /Users/Shared/
-          mv /Users/Shared/$(basename $GITHUB_WORKSPACE) /Users/Shared/telegram-ios
+          sudo chown "$(whoami)" /Users/Shared
+          rm -rf "$SOURCE_DIR"
+          cp -R "$GITHUB_WORKSPACE" "$SOURCE_DIR"
 
-      - name: Build the App
+      - name: Restore the Bazel cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.BAZEL_CACHE_DIR }}
+          key: ios-bazel-${{ env.CONFIGURATION }}-${{ github.sha }}
+          restore-keys: |
+            ios-bazel-${{ env.CONFIGURATION }}-
+
+      - name: Build
         run: |
           set -x
+          cd "$SOURCE_DIR"
+          mkdir -p "$BAZEL_CACHE_DIR"
 
-          # source code paths are included in the final binary, so we need to make them stable across builds
-          SOURCE_DIR=/Users/Shared/telegram-ios
+          APP_VERSION=$(python3 -c 'import json;print(json.load(open("versions.json"))["app"])')
+          BUILD_NUMBER=$(( $(git rev-list --count HEAD) + $(cat build_number_offset) ))
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
 
-          # use canonical bazel root
-          BAZEL_USER_ROOT="/private/var/tmp/_bazel_containerhost"
-
-          cd $SOURCE_DIR
-
-          BUILD_NUMBER_OFFSET="$(cat build_number_offset)"
-
-          export APP_VERSION=$(cat versions.json | python3 -c 'import json,sys;obj=json.load(sys.stdin);print(obj["app"]);')
-          export COMMIT_COUNT=$(git rev-list --count HEAD)
-          export COMMIT_COUNT="$(($COMMIT_COUNT+$BUILD_NUMBER_OFFSET))"
-          export BUILD_NUMBER="$COMMIT_COUNT"
-          echo "BUILD_NUMBER=$(echo $BUILD_NUMBER)" >> $GITHUB_ENV
-          echo "APP_VERSION=$(echo $APP_VERSION)" >> $GITHUB_ENV
-
-          python3 build-system/Make/ImportCertificates.py --path build-system/fake-codesigning/certs
+          python3 build-system/Make/ImportCertificates.py --path build-system/rudy-fake-codesigning/certs
           python3 -u build-system/Make/Make.py \
+            --overrideXcodeVersion \
             --bazelUserRoot="$BAZEL_USER_ROOT" \
+            --cacheDir="$BAZEL_CACHE_DIR" \
             build \
-            --configurationPath="build-system/appstore-configuration.json" \
-            --codesigningInformationPath=build-system/fake-codesigning \
-            --configuration=release_arm64 \
+            --configurationPath=build-system/rudy-configuration.json \
+            --codesigningInformationPath=build-system/rudy-fake-codesigning \
+            --configuration="$CONFIGURATION" \
             --buildNumber="$BUILD_NUMBER"
 
-          # collect ipa
-          OUTPUT_PATH="build/artifacts"
-          rm -rf "$OUTPUT_PATH"
-          mkdir -p "$OUTPUT_PATH"
-          for f in bazel-out/applebin_ios-ios_arm*-opt-ST-*/bin/Telegram/Telegram.ipa; do
-            cp "$f" $OUTPUT_PATH/
-          done
+      - name: Collect the app
+        run: |
+          cd "$SOURCE_DIR"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          IPA=$(find -L bazel-out -path '*/bin/Telegram/Telegram.ipa' -print 2>/dev/null | head -1)
+          echo "IPA: $IPA"
+          test -n "$IPA"
+          if [ "$CONFIGURATION" = "debug_sim_arm64" ]; then
+            # the simulator wants the .app itself
+            TMP=$(mktemp -d)
+            unzip -q "$IPA" -d "$TMP"
+            (cd "$TMP/Payload" && zip -qry "$GITHUB_WORKSPACE/out/Rudy-$APP_VERSION-$BUILD_NUMBER-simulator.app.zip" .)
+          else
+            cp "$IPA" "$GITHUB_WORKSPACE/out/Rudy-$APP_VERSION-$BUILD_NUMBER-unsigned.ipa"
+          fi
+          ls -la "$GITHUB_WORKSPACE/out"
 
-          # collect dsym
-          mkdir -p build/DSYMs
-          for f in bazel-out/applebin_ios-ios_arm*-opt-ST-*/bin/Telegram/*.dSYM; do
-            cp -R "$f" build/DSYMs/
-          done
-          zip -r "./$OUTPUT_PATH/Telegram.DSYMs.zip" build/DSYMs 1>/dev/null
-
-      - name: Create Release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
         with:
-          tag_name: build-${{ env.BUILD_NUMBER }}
-          release_name: Telegram ${{ env.APP_VERSION }} (${{ env.BUILD_NUMBER }})
-          body: |
-            An unsigned build of Telegram for iOS ${{ env.APP_VERSION }} (${{ env.BUILD_NUMBER }})
-          draft: false
-          prerelease: false
+          name: rudy-ios-${{ env.CONFIGURATION }}-${{ env.BUILD_NUMBER }}
+          path: out/*
+          retention-days: 30
 
-      - name: Upload Release IPA
-        id: upload-release-ipa 
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save the Bazel cache
+        if: always()
+        uses: actions/cache/save@v4
         with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: /Users/Shared/telegram-ios/build/artifacts/Telegram.ipa
-          asset_name: Telegram.ipa
-          asset_content_type: application/zip
-
-      - name: Upload Release DSYM
-        id: upload-release-dsym 
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: /Users/Shared/telegram-ios/build/artifacts/Telegram.DSYMs.zip
-          asset_name: Telegram.DSYMs.zip
-          asset_content_type: application/zip
+          path: ${{ env.BAZEL_CACHE_DIR }}
+          key: ios-bazel-${{ env.CONFIGURATION }}-${{ github.sha }}

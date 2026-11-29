@@ -1205,9 +1205,9 @@ public func themePickerController(context: AccountContext, focusOnItemTag: Theme
                         var updatedAutomaticThemeSwitchSetting = current.automaticThemeSwitchSetting
                         updatedAutomaticThemeSwitchSetting.theme = updatedTheme
                         
-                        return current.withUpdatedAutomaticThemeSwitchSetting(updatedAutomaticThemeSwitchSetting).withUpdatedThemeSpecificAccentColors(updatedThemeSpecificAccentColors)
+                        return current.withUpdatedAutomaticThemeSwitchSetting(updatedAutomaticThemeSwitchSetting).withUpdatedThemeSpecificAccentColors(updatedThemeSpecificAccentColors).overridingSystemAppearance(with: updatedTheme)
                     } else {
-                        return current.withUpdatedTheme(updatedTheme).withUpdatedThemeSpecificAccentColors(updatedThemeSpecificAccentColors)
+                        return current.withUpdatedTheme(updatedTheme).withUpdatedThemeSpecificAccentColors(updatedThemeSpecificAccentColors).overridingSystemAppearance(with: updatedTheme)
                     }
                 } else if case let .builtin(theme) = updatedTheme {
                     if [.day, .dayClassic].contains(theme) {
@@ -1216,7 +1216,7 @@ public func themePickerController(context: AccountContext, focusOnItemTag: Theme
                         updatedAutomaticThemeSwitchSetting.theme = updatedTheme
                     }
                 }
-                return current.withUpdatedTheme(updatedTheme).withUpdatedThemePreferredBaseTheme(updatedThemePreferredBaseTheme).withUpdatedAutomaticThemeSwitchSetting(updatedAutomaticThemeSwitchSetting)
+                return current.withUpdatedTheme(updatedTheme).withUpdatedThemePreferredBaseTheme(updatedThemePreferredBaseTheme).withUpdatedAutomaticThemeSwitchSetting(updatedAutomaticThemeSwitchSetting).overridingSystemAppearance(with: updatedTheme)
             }).start()
             
             return currentThemeBaseIndex != updatedThemeBaseIndex

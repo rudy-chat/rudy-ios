@@ -51,6 +51,18 @@ public extension PresentationThemeSettings {
 }
 
 public extension PresentationThemeSettings {
+    /// Rudy: light or dark follows the system (the default trigger) until the user picks a theme or flips Night Mode.
+    /// The pick then overrides the system completely: the picked theme is used whatever the system's appearance, until
+    /// Auto-Night Mode is set back to System. Before, a light theme picked while the system was dark only became the
+    /// day theme, so the app stayed dark, and a dark one picked at night was dropped again in the morning.
+    func overridingSystemAppearance(with picked: PresentationThemeReference) -> PresentationThemeSettings {
+        var updated = self
+        updated.currentModeTheme = picked
+        updated.automaticThemeSwitchSetting.force = false
+        updated.automaticThemeSwitchSetting.trigger = .explicitNone
+        return updated
+    }
+
     /// The accent colours after cloud theme `themeIndex`, built on the builtin `baseTheme`, is applied. With bubbles the
     /// builtin's slot is marked with the cloud theme, so the builtin's card and colours follow it. Without bubbles they
     /// are left alone: the mode's own choice already names the cloud theme, and the slots are shared with the bubbles

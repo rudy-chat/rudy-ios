@@ -615,6 +615,8 @@ public func themeSettingsController(context: AccountContext, focusOnItemTag: The
         let _ = updatePresentationThemeSettingsInteractively(accountManager: context.sharedContext.accountManager, { current in
             var current = current
             current.automaticThemeSwitchSetting.force = value
+            // Rudy: switching Night Mode off while the system is dark gives light, not the system's dark again
+            current.automaticThemeSwitchSetting.trigger = .explicitNone
             return current
         }).start()
         presentCrossfadeControllerImpl?(true)
@@ -1337,7 +1339,7 @@ public func themeSettingsController(context: AccountContext, focusOnItemTag: The
                     var updated = current
                     updated.currentModeTheme = updatedTheme
                     updated.currentModeAutomaticThemeSwitchSetting.theme = bubblelessAutomaticTheme(afterSelecting: updatedTheme, current: updated.currentModeAutomaticThemeSwitchSetting.theme)
-                    return updated
+                    return updated.overridingSystemAppearance(with: updatedTheme)
                 }
                 var updatedAutomaticThemeSwitchSetting = current.automaticThemeSwitchSetting
                 if case let .cloud(info) = updatedTheme, info.theme.settings?.contains(where: { $0.baseTheme == .night || $0.baseTheme == .tinted }) ?? false {
@@ -1351,7 +1353,7 @@ public func themeSettingsController(context: AccountContext, focusOnItemTag: The
                         updatedAutomaticThemeSwitchSetting.theme = updatedTheme
                     }
                 }
-                return current.withUpdatedTheme(updatedTheme).withUpdatedAutomaticThemeSwitchSetting(updatedAutomaticThemeSwitchSetting)
+                return current.withUpdatedTheme(updatedTheme).withUpdatedAutomaticThemeSwitchSetting(updatedAutomaticThemeSwitchSetting).overridingSystemAppearance(with: updatedTheme)
 
             }).start()
             

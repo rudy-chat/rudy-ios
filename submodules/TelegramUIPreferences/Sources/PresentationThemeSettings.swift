@@ -415,26 +415,27 @@ public enum PresentationThemeBaseColor: Int32, CaseIterable {
     public var color: UIColor {
         let value: UInt32
         switch self {
+            // Rudy's accents (the Android app's light accents), on the preset cards closest to them
             case .blue:
-                value = 0x0088ff
+                value = 0x2d6fb8 // Ocean
             case .cyan:
                 value = 0x00c2ed
             case .green:
-                value = 0x29b327
+                value = 0x187a5e // Mint
             case .pink:
-                value = 0xeb6ca4
+                value = 0xbf4277 // Pink
             case .orange:
-                value = 0xf08200
+                value = 0x9c6a17 // Amber
             case .purple:
-                value = 0x9472ee
+                value = 0x7450c4 // Purple
             case .red:
-                value = 0xd33213
+                value = 0xc8453f // Red
             case .yellow:
-                value = 0xedb400
+                value = 0x800000 // Maroon
             case .gray:
-                value = 0x6d839e
+                value = 0x55555c // Graphite
             case .black:
-                value = 0x000000
+                value = 0x111113 // Ink, Rudy's default
             case .white:
                 value = 0xffffff
             case .custom, .preset, .theme:
@@ -715,7 +716,7 @@ public struct PresentationThemeSettings: Codable {
     }
     
     public static var defaultSettings: PresentationThemeSettings {
-        return PresentationThemeSettings(theme: .builtin(.dayClassic), themePreferredBaseTheme: [:], themeSpecificAccentColors: [:], themeSpecificChatWallpapers: [:], useSystemFont: true, fontSize: .regular, listsFontSize: .regular, chatBubbleSettings: .default, automaticThemeSwitchSetting: AutomaticThemeSwitchSetting(force: false, trigger: .system, theme: .builtin(.night)), largeEmoji: true, reduceMotion: false)
+        return PresentationThemeSettings(theme: .builtin(.day), themePreferredBaseTheme: [:], themeSpecificAccentColors: [:], themeSpecificChatWallpapers: [:], useSystemFont: true, fontSize: .regular, listsFontSize: .regular, chatBubbleSettings: .default, automaticThemeSwitchSetting: AutomaticThemeSwitchSetting(force: false, trigger: .system, theme: .builtin(.night)), largeEmoji: true, reduceMotion: false)
     }
     
     public init(theme: PresentationThemeReference, themePreferredBaseTheme: [Int64: TelegramBaseTheme], themeSpecificAccentColors: [Int64: PresentationThemeAccentColor], themeSpecificChatWallpapers: [Int64: TelegramWallpaper], useSystemFont: Bool, fontSize: PresentationFontSize, listsFontSize: PresentationFontSize, chatBubbleSettings: PresentationChatBubbleSettings, automaticThemeSwitchSetting: AutomaticThemeSwitchSetting, largeEmoji: Bool, reduceMotion: Bool) {

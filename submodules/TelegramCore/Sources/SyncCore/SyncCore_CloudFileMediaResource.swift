@@ -784,6 +784,59 @@ final class AlbumCoverResource: TelegramMediaResource, MediaResourceWithWebFileR
     }
 }
 
+/// The server's map picture of a geo point (upload.getWebFile with inputWebFileGeoPointLocation), as Telegram's other
+/// clients load location previews. Only fetched, never stored as a message's resource.
+final class GeoPointMapMediaResource: TelegramMediaResource, MediaResourceWithWebFileReference {
+    let latitude: Double
+    let longitude: Double
+    let accessHash: Int64
+    let width: Int32
+    let height: Int32
+    let zoom: Int32
+    let scale: Int32
+    let size: Int64? = nil
+    
+    init(latitude: Double, longitude: Double, accessHash: Int64, width: Int32, height: Int32, zoom: Int32, scale: Int32) {
+        self.latitude = latitude
+        self.longitude = longitude
+        self.accessHash = accessHash
+        self.width = width
+        self.height = height
+        self.zoom = zoom
+        self.scale = scale
+    }
+    
+    init(decoder: PostboxDecoder) {
+        preconditionFailure()
+    }
+    
+    func encode(_ encoder: PostboxEncoder) {
+    }
+    
+    var id: MediaResourceId {
+        return MediaResourceId("geo-map-\(self.latitude)-\(self.longitude)-\(self.width)x\(self.height)-\(self.zoom)-\(self.scale)")
+    }
+    
+    func isEqual(to: MediaResource) -> Bool {
+        if let to = to as? GeoPointMapMediaResource {
+            return self.latitude == to.latitude && self.longitude == to.longitude && self.accessHash == to.accessHash && self.width == to.width && self.height == to.height && self.zoom == to.zoom && self.scale == to.scale
+        } else {
+            return false
+        }
+    }
+    
+    var apiInputLocation: Api.InputWebFileLocation {
+        return .inputWebFileGeoPointLocation(.init(
+            geoPoint: .inputGeoPoint(.init(flags: 0, lat: self.latitude, long: self.longitude, accuracyRadius: nil)),
+            accessHash: self.accessHash,
+            w: self.width,
+            h: self.height,
+            zoom: self.zoom,
+            scale: self.scale
+        ))
+    }
+}
+
 public struct SecretFileMediaResourceId: Hashable, Equatable {
     public let fileId: Int64
     public let datacenterId: Int32

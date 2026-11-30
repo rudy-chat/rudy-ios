@@ -10,9 +10,10 @@ public struct MapSnapshotMediaResourceId {
     public let longitude: Double
     public let width: Int32
     public let height: Int32
+    public let fromServer: Bool
     
     public var uniqueId: String {
-        return "map-\(latitude)-\(longitude)-\(width)x\(height)"
+        return "map-\(latitude)-\(longitude)-\(width)x\(height)\(self.fromServer ? "-server" : "")"
     }
     
     public var hashValue: Int {
@@ -25,16 +26,20 @@ public class MapSnapshotMediaResource {
     public let longitude: Double
     public let width: Int32
     public let height: Int32
+    /// The geoPoint's access hash from the server: with it the preview is the server's map (upload.getWebFile),
+    /// without it (a message not sent yet, a secret chat) a local MapKit snapshot.
+    public let accessHash: Int64?
     
-    public init(latitude: Double, longitude: Double, width: Int32, height: Int32) {
+    public init(latitude: Double, longitude: Double, width: Int32, height: Int32, accessHash: Int64? = nil) {
         self.latitude = latitude
         self.longitude = longitude
         self.width = width
         self.height = height
+        self.accessHash = accessHash
     }
     
     public var id: EngineMediaResource.Id {
-        return EngineMediaResource.Id(MapSnapshotMediaResourceId(latitude: self.latitude, longitude: self.longitude, width: self.width, height: self.height).uniqueId)
+        return EngineMediaResource.Id(MapSnapshotMediaResourceId(latitude: self.latitude, longitude: self.longitude, width: self.width, height: self.height, fromServer: self.accessHash != nil).uniqueId)
     }
 }
 
@@ -64,6 +69,36 @@ private func latitudeToY(_ latitude: Double) -> Int {
 private func adjustGMapLatitude(_ latitude: Double, offset: Int, zoom: Int) -> Double {
     let t: Int = (offset << (21 - zoom))
     return yToLatitude(latitudeToY(latitude) + t)
+}
+
+/// Where the bubbles' pin marks the point: 17 pt below the picture's centre (the pin's pulse centre, see
+/// ChatMessageMapBubbleContentNode). The server centres its picture on the point, so it is asked for that much more
+/// height and the extra is cut off the bottom.
+private let serverMapPinOffset: Int32 = 17
+private let serverMapZoom: Int32 = 15
+private let serverMapScale: Int32 = 2
+
+private func fetchServerMapResource(engine: TelegramEngine, resource: MapSnapshotMediaResource, accessHash: Int64) -> Signal<EngineMediaResource.Fetch.Result, EngineMediaResource.Fetch.Error> {
+    let width = max(16, min(1024, resource.width))
+    let height = max(16, min(1024 - serverMapPinOffset * 2, resource.height))
+    return engine.resources.fetchGeoPointMap(latitude: resource.latitude, longitude: resource.longitude, accessHash: accessHash, width: width, height: height + serverMapPinOffset * 2, zoom: serverMapZoom, scale: serverMapScale)
+    |> mapToSignal { result -> Signal<EngineMediaResource.Fetch.Result, EngineMediaResource.Fetch.Error> in
+        guard case let .moveTempFile(file) = result else {
+            return .complete()
+        }
+        guard let data = try? Data(contentsOf: URL(fileURLWithPath: file.path)), let source = CGImageSourceCreateWithData(data as CFData, nil), let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+            return .fail(.generic)
+        }
+        let cutHeight = Int(serverMapPinOffset * 2 * serverMapScale)
+        guard image.height > cutHeight, let cropped = image.cropping(to: CGRect(x: 0, y: 0, width: image.width, height: image.height - cutHeight)), let croppedData = UIImage(cgImage: cropped).pngData() else {
+            return .fail(.generic)
+        }
+        let tempFile = EngineTempBox.shared.tempFile(fileName: "image.png")
+        guard let _ = try? croppedData.write(to: URL(fileURLWithPath: tempFile.path), options: .atomic) else {
+            return .fail(.generic)
+        }
+        return .single(.moveTempFile(file: tempFile))
+    }
 }
 
 private func fetchMapSnapshotResource(resource: MapSnapshotMediaResource) -> Signal<EngineMediaResource.Fetch.Result, EngineMediaResource.Fetch.Error> {
@@ -105,6 +140,9 @@ public func chatMapSnapshotData(engine: TelegramEngine, resource: MapSnapshotMed
         let dataDisposable = engine.resources.custom(
             id: resource.id.stringRepresentation,
             fetch: EngineMediaResource.Fetch {
+                if let accessHash = resource.accessHash {
+                    return fetchServerMapResource(engine: engine, resource: resource, accessHash: accessHash)
+                }
                 return fetchMapSnapshotResource(resource: resource)
             },
             cacheTimeout: .shortLived

@@ -1325,7 +1325,7 @@ private final class ChatMessagePollOptionNode: ASDisplayNode {
                             }
                         } else if let map = media as? TelegramMediaMap {
                             if mediaUpdated {
-                                let resource = MapSnapshotMediaResource(latitude: map.latitude, longitude: map.longitude, width: Int32(ChatMessagePollOptionNode.mediaSize.width), height: Int32(ChatMessagePollOptionNode.mediaSize.height))
+                                let resource = MapSnapshotMediaResource(latitude: map.latitude, longitude: map.longitude, width: Int32(ChatMessagePollOptionNode.mediaSize.width), height: Int32(ChatMessagePollOptionNode.mediaSize.height), accessHash: map.accessHash)
                                 mediaNode.setSignal(chatMapSnapshotImage(engine: context.engine, resource: resource))
                             }
                         }
@@ -2073,7 +2073,7 @@ private final class ChatMessagePollAddOptionNode: ASDisplayNode {
             } else if let map = media.media as? TelegramMediaMap {
                 imageSize = imageNodeSize
                 if updateMedia {
-                    let resource = MapSnapshotMediaResource(latitude: map.latitude, longitude: map.longitude, width: Int32(imageSize.width), height: Int32(imageSize.height))
+                    let resource = MapSnapshotMediaResource(latitude: map.latitude, longitude: map.longitude, width: Int32(imageSize.width), height: Int32(imageSize.height), accessHash: map.accessHash)
                     imageNode.setSignal(chatMapSnapshotImage(engine: context.engine, resource: resource))
                 }
                 self.appliedWebpagePlaceholderColor = nil

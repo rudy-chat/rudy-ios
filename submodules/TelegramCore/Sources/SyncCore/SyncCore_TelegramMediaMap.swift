@@ -129,11 +129,14 @@ public final class TelegramMediaMap: Media, Equatable {
     public let address: MapGeoAddress?
     public let liveBroadcastingTimeout: Int32?
     public let liveProximityNotificationRadius: Int32?
+    /// The geoPoint's access_hash: what upload.getWebFile asks with inputWebFileGeoPointLocation for the server's map
+    /// preview. Absent for points that did not come from the server (unsent and secret-chat messages).
+    public let accessHash: Int64?
     
     public let id: MediaId? = nil
     public let peerIds: [PeerId] = []
     
-    public init(latitude: Double, longitude: Double, heading: Int32?, accuracyRadius: Double?, venue: MapVenue?, address: MapGeoAddress? = nil, liveBroadcastingTimeout: Int32? = nil, liveProximityNotificationRadius: Int32? = nil) {
+    public init(latitude: Double, longitude: Double, heading: Int32?, accuracyRadius: Double?, venue: MapVenue?, address: MapGeoAddress? = nil, liveBroadcastingTimeout: Int32? = nil, liveProximityNotificationRadius: Int32? = nil, accessHash: Int64? = nil) {
         self.latitude = latitude
         self.longitude = longitude
         self.heading = heading
@@ -142,6 +145,7 @@ public final class TelegramMediaMap: Media, Equatable {
         self.address = address
         self.liveBroadcastingTimeout = liveBroadcastingTimeout
         self.liveProximityNotificationRadius = liveProximityNotificationRadius
+        self.accessHash = accessHash
     }
     
     public init(decoder: PostboxDecoder) {
@@ -153,6 +157,7 @@ public final class TelegramMediaMap: Media, Equatable {
         self.address = decoder.decodeObjectForKey("adr", decoder: { MapGeoAddress(decoder: $0) }) as? MapGeoAddress
         self.liveBroadcastingTimeout = decoder.decodeOptionalInt32ForKey("bt")
         self.liveProximityNotificationRadius = decoder.decodeOptionalInt32ForKey("pnr")
+        self.accessHash = decoder.decodeOptionalInt64ForKey("ah")
     }
     
     public func encode(_ encoder: PostboxEncoder) {
@@ -188,6 +193,11 @@ public final class TelegramMediaMap: Media, Equatable {
         } else {
             encoder.encodeNil(forKey: "pnr")
         }
+        if let accessHash = self.accessHash {
+            encoder.encodeInt64(accessHash, forKey: "ah")
+        } else {
+            encoder.encodeNil(forKey: "ah")
+        }
     }
     
     public static func ==(lhs: TelegramMediaMap, rhs: TelegramMediaMap) -> Bool {
@@ -212,6 +222,9 @@ public final class TelegramMediaMap: Media, Equatable {
                 return false
             }
             if self.liveProximityNotificationRadius != other.liveProximityNotificationRadius {
+                return false
+            }
+            if self.accessHash != other.accessHash {
                 return false
             }
             return true

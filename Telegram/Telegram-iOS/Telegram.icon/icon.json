@@ -1,6 +1,6 @@
 {
   "fill": {
-    "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+    "solid": "srgb:0.89804,0.89804,0.89804,1.00000"
   },
   "groups": [
     {
@@ -39,5 +39,13 @@
       "watchOS"
     ],
     "squares": "shared"
-  }
+  },
+  "fill-specializations": [
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.07059,0.07059,0.07843,1.00000"
+      }
+    }
+  ]
 }

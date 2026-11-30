@@ -188,7 +188,7 @@ final class LocationSearchContainerNode: ASDisplayNode {
                 |> afterCompleted {
                     isSearching.set(false)
                 }
-                let foundPlacemarks = geocodeLocation(address: query, locale: locale)
+                let foundPlacemarks = geocodeLocation(address: query, near: coordinate, locale: locale)
                 return combineLatest(foundVenues, foundPlacemarks, themeAndStringsPromise.get())
                 |> delay(0.1, queue: Queue.concurrentDefaultQueue())
                 |> beforeStarted {

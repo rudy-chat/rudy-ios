@@ -91,15 +91,23 @@ jobs:
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
 
           python3 build-system/Make/ImportCertificates.py --path build-system/rudy-fake-codesigning/certs
+          # The build's first errors (GitHub shows 10 per step) also become annotations, which anyone can read on the run page or through the API
+          # (job logs need a signed-in GitHub account)
+          set -o pipefail
           python3 -u build-system/Make/Make.py \
             --overrideXcodeVersion \
             --bazelUserRoot="$BAZEL_USER_ROOT" \
             --cacheDir="$BAZEL_CACHE_DIR" \
-            build \
+            build --continueOnError \
             --configurationPath=build-system/rudy-configuration.json \
             --codesigningInformationPath=build-system/rudy-fake-codesigning \
             --configuration="$CONFIGURATION" \
-            --buildNumber="$BUILD_NUMBER"
+            --buildNumber="$BUILD_NUMBER" 2>&1 | tee "$RUNNER_TEMP/build.log" || {
+            grep -E "error:|ERROR:" "$RUNNER_TEMP/build.log" | grep -v "^+\|^::" | sort -u | head -10 | while IFS= read -r line; do
+              echo "::error::${line:0:900}"
+            done
+            exit 1
+          }
 
       - name: Collect the app
         run: |

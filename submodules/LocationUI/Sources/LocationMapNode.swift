@@ -375,6 +375,7 @@ public final class LocationMapNode: ASDisplayNode, MKMapViewDelegateTarget {
         
         mapView.delegate = delegateImpl
         mapView.mapType = self.mapMode.mapType
+        self.updateTileOverlay()
         mapView.isRotateEnabled = self.isRotateEnabled
         mapView.showsUserLocation = true
         mapView.pointOfInterestFilter = .excludingAll
@@ -415,12 +416,34 @@ public final class LocationMapNode: ASDisplayNode, MKMapViewDelegateTarget {
     var mapMode: LocationMapMode = .map {
         didSet {
             self.mapView?.mapType = self.mapMode.mapType
+            self.updateTileOverlay()
         }
     }
     
     var isDark: Bool = false {
         didSet {
             self.mapView?.overrideUserInterfaceStyle = self.isDark ? .dark : .light
+            self.updateTileOverlay()
+        }
+    }
+    
+    private var tileOverlay: RudyMapTileOverlay?
+    
+    /// The map is Rudy's OpenStreetMap tiles; Rudy has no satellite imagery, so the satellite and hybrid modes stay
+    /// Apple's.
+    private func updateTileOverlay() {
+        guard let mapView = self.mapView else {
+            return
+        }
+        let wantsTiles = self.mapMode == .map
+        if let tileOverlay = self.tileOverlay, !wantsTiles || tileOverlay.isDark != self.isDark {
+            self.tileOverlay = nil
+            mapView.removeOverlay(tileOverlay)
+        }
+        if wantsTiles && self.tileOverlay == nil {
+            let tileOverlay = RudyMapTileOverlay(isDark: self.isDark)
+            self.tileOverlay = tileOverlay
+            mapView.insertOverlay(tileOverlay, at: 0, level: .aboveRoads)
         }
     }
     
@@ -651,7 +674,9 @@ public final class LocationMapNode: ASDisplayNode, MKMapViewDelegateTarget {
     }
         
     public func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
-        if let circle = overlay as? MKCircle {
+        if let tileOverlay = overlay as? MKTileOverlay {
+            return MKTileOverlayRenderer(tileOverlay: tileOverlay)
+        } else if let circle = overlay as? MKCircle {
             let renderer = ProximityCircleRenderer(circle: circle)
             renderer.fillColor = .clear
             renderer.strokeColor = UIColor(rgb: 0xc3baaf)

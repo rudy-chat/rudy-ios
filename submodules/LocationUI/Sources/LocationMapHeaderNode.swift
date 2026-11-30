@@ -59,6 +59,8 @@ public final class LocationMapHeaderNode: ASDisplayNode {
     private var proximityNotification: Bool?
     
     public let mapNode: LocationMapNode
+    /// The tiles' ODbL attribution, shown while the map is Rudy's OpenStreetMap tiles
+    private let attributionLabel: UILabel
     public var trackingMode: LocationTrackingMode = .none
         
     private let options: ComponentView<Empty>?
@@ -108,6 +110,11 @@ public final class LocationMapHeaderNode: ASDisplayNode {
         self.weatherPressed = weatherPressed
         
         self.mapNode = LocationMapNode()
+        self.attributionLabel = UILabel()
+        self.attributionLabel.text = RudyMapTileOverlay.attribution
+        self.attributionLabel.font = Font.regular(10.0)
+        self.attributionLabel.textColor = presentationData.theme.overallDarkAppearance ? UIColor(white: 1.0, alpha: 0.6) : UIColor(white: 0.0, alpha: 0.6)
+        self.mapNode.isDark = presentationData.theme.overallDarkAppearance
         
         if glass {
             self.options = ComponentView()
@@ -181,6 +188,8 @@ public final class LocationMapHeaderNode: ASDisplayNode {
         self.clipsToBounds = true
         
         self.addSubnode(self.mapNode)
+        self.attributionLabel.isUserInteractionEnabled = false
+        self.view.addSubview(self.attributionLabel)
                 
         if !isPreview {
             if glass {
@@ -252,6 +261,7 @@ public final class LocationMapHeaderNode: ASDisplayNode {
         let buttonColor = self.glass ? presentationData.theme.rootController.navigationBar.primaryTextColor.withAlphaComponent(0.62) : presentationData.theme.rootController.navigationBar.buttonColor
         
         self.mapNode.isDark = presentationData.theme.overallDarkAppearance
+        self.attributionLabel.textColor = presentationData.theme.overallDarkAppearance ? UIColor(white: 1.0, alpha: 0.6) : UIColor(white: 0.0, alpha: 0.6)
         self.optionsBackgroundNode.image = generateBackgroundImage(theme: presentationData.theme)
         self.optionsSeparatorNode.backgroundColor = presentationData.theme.rootController.navigationBar.separatorColor
         self.optionsSecondSeparatorNode.backgroundColor = presentationData.theme.rootController.navigationBar.separatorColor
@@ -340,6 +350,10 @@ public final class LocationMapHeaderNode: ASDisplayNode {
         self.mapNode.updateLayout(size: mapFrame.size, topPadding: topPadding, inset: mapFrame.origin.y * -1.0 + navigationBarHeight, transition: transition)
         
         let inset: CGFloat = 6.0
+        
+        let attributionSize = self.attributionLabel.sizeThatFits(CGSize(width: size.width, height: 20.0))
+        transition.updateFrame(view: self.attributionLabel, frame: CGRect(origin: CGPoint(x: layout.safeInsets.left + 8.0, y: size.height - attributionSize.height - controlsBottomPadding - 4.0), size: attributionSize))
+        self.attributionLabel.isHidden = self.mapNode.mapMode != .map
         
         let placesButtonSize = CGSize(width: 180.0 + panelInset * 2.0, height: 45.0 + panelInset * 2.0)
         let placesButtonFrame = CGRect(origin: CGPoint(x: floorToScreenPixels((size.width - placesButtonSize.width) / 2.0), y: navigationBarHeight + topPadding - 6.0), size: placesButtonSize).insetBy(dx: 5.0, dy: 6.0)

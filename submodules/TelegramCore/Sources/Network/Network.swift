@@ -612,7 +612,7 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
             // Rudy: a single datacenter (DC 2) on Rudy's server, in the test environment too. The server's
             // help.getConfig can add more at runtime. Telegram's addresses are gone.
             let seedAddressList: [Int: [(String, Int)]] = [
-                2: [("95.38.58.3", 20443)]
+                2: [("78.157.42.102", 20443)]
             ]
             let _ = testingEnvironment
 

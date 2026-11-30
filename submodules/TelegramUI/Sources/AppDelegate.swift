@@ -691,9 +691,18 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             networkEngineFactory: RustNetworkEngineFactory()
         )
         
-        guard let appGroupUrl = maybeAppGroupUrl else {
-            self.mainWindow?.presentNative(UIAlertController(title: nil, message: "Error 2", preferredStyle: .alert))
-            return true
+        // Rudy: a sideloaded build is re-signed with the installer's own profile, which usually has no
+        // `group.<bundle id>` app group, so the shared container is nil. Telegram showed "Error 2" over an empty window
+        // here (a black screen). The main app falls back to a private directory; only the extensions (share, widgets,
+        // notification service) cannot reach the data then.
+        let appGroupUrl: URL
+        if let maybeAppGroupUrl {
+            appGroupUrl = maybeAppGroupUrl
+        } else {
+            let fallbackBase = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first ?? URL(fileURLWithPath: NSTemporaryDirectory())
+            let fallbackUrl = fallbackBase.appendingPathComponent("rudy-local-group", isDirectory: true)
+            try? FileManager.default.createDirectory(at: fallbackUrl, withIntermediateDirectories: true, attributes: nil)
+            appGroupUrl = fallbackUrl
         }
         
         var isDebugConfiguration = false

@@ -23,6 +23,7 @@ import AlertUI
 import InAppPurchaseManager
 import ObjectiveC
 import AVFoundation
+import AuthorizationUtils
 
 private var ObjCKey_Delegate: Int?
 
@@ -722,6 +723,65 @@ public final class AuthorizationSequenceController: NavigationController, ASAuth
             if let strongSelf = self {
                 strongSelf.sharedContext.applicationBindings.openUrl(url)
             }
+        }
+        controller.checkRudyActivation = { [weak self, weak controller] in
+            // Rudy Authenticator, not-linked form: auth.resendCode answers with the bot's code entry once the number
+            // is linked, or with the not-linked form again
+            guard let strongSelf = self else {
+                return
+            }
+            controller?.inProgress = true
+            strongSelf.actionDisposable.set((resendAuthorizationCode(accountManager: strongSelf.sharedContext.accountManager, account: strongSelf.account, apiId: strongSelf.apiId, apiHash: strongSelf.apiHash, firebaseSecretStream: strongSelf.sharedContext.firebaseSecretStream, ignoringNextType: true)
+            |> then(Signal<Void, AuthorizationCodeRequestError>.single(Void()))
+            |> take(1)
+            |> mapToSignal { _ -> Signal<UnauthorizedAccountStateContents?, AuthorizationCodeRequestError> in
+                guard let strongSelf = self else {
+                    return .single(nil)
+                }
+                return strongSelf.engine.auth.state()
+                |> take(1)
+                |> map { state -> UnauthorizedAccountStateContents? in
+                    if case let .unauthorized(state) = state {
+                        return state.contents
+                    } else {
+                        return nil
+                    }
+                }
+                |> castError(AuthorizationCodeRequestError.self)
+            }
+            |> deliverOnMainQueue).startStrict(next: { contents in
+                controller?.inProgress = false
+                guard let strongSelf = self, let controller else {
+                    return
+                }
+                if case let .confirmationCodeEntry(_, type, _, _, _, _, _, _) = contents, case let .fragment(url, _) = type, RudyAuthenticator.isActivationUrl(url) {
+                    controller.present(textAlertController(sharedContext: strongSelf.sharedContext, title: nil, text: RudyAuthenticator.Strings(strings: strongSelf.presentationData.strings).notActivatedYet, actions: [TextAlertAction(type: .defaultAction, title: strongSelf.presentationData.strings.Common_OK, action: {})]), in: .window(.root))
+                }
+            }, error: { error in
+                controller?.inProgress = false
+                guard let strongSelf = self, let controller else {
+                    return
+                }
+                let strings = strongSelf.presentationData.strings
+                let text: String
+                switch error {
+                case .limitExceeded:
+                    text = strings.Login_CodeFloodError
+                case .invalidPhoneNumber:
+                    text = strings.Login_InvalidPhoneError
+                case .phoneLimitExceeded:
+                    text = strings.Login_PhoneFloodError
+                case .appOutdated:
+                    text = strings.Login_ErrorAppOutdated
+                case .phoneBanned:
+                    text = strings.Login_PhoneBannedError
+                case .generic:
+                    text = strings.Login_UnknownError
+                case .timeout:
+                    text = strings.Login_NetworkError
+                }
+                controller.present(textAlertController(sharedContext: strongSelf.sharedContext, title: nil, text: text, actions: [TextAlertAction(type: .defaultAction, title: strings.Common_OK, action: {})]), in: .window(.root))
+            }))
         }
         controller.updateData(number: formatPhoneNumber(number), email: email, codeType: type, nextType: nextType, timeout: timeout, termsOfService: termsOfService, previousCodeType: previousCodeType, isPrevious: isPrevious)
         return controller

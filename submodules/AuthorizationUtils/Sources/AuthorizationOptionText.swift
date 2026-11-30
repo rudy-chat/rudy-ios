@@ -37,7 +37,12 @@ public func authorizationCurrentOptionText(_ type: SentAuthorizationCodeType, ph
         }
 
         return mutableString
-    case .fragment:
+    case let .fragment(url, _):
+        if RudyAuthenticator.isActivationUrl(url) {
+            return NSAttributedString(string: RudyAuthenticator.Strings(strings: strings).activateText, font: Font.regular(fontSize), textColor: primaryColor, paragraphAlignment: .center)
+        } else if RudyAuthenticator.isBotUrl(url) {
+            return parseMarkdownIntoAttributedString(RudyAuthenticator.Strings(strings: strings).sentCode(phoneNumber), attributes: attributes, textAlignment: .center)
+        }
         return parseMarkdownIntoAttributedString(strings.Login_EnterCodeFragmentText(phoneNumber).string, attributes: attributes, textAlignment: .center)
     case .firebase:
         return parseMarkdownIntoAttributedString(strings.Login_EnterCodeSMSText(phoneNumber).string, attributes: attributes, textAlignment: .center)
@@ -112,7 +117,8 @@ public func authorizationNextOptionText(currentType: SentAuthorizationCodeType, 
             case .flashCall, .missedCall:
                 return (NSAttributedString(string: strings.Login_SendCodeViaFlashCall, font: font, textColor: accentColor, paragraphAlignment: .center), true)
             case .fragment:
-                return (NSAttributedString(string: strings.Login_GetCodeViaFragment, font: font, textColor: accentColor, paragraphAlignment: .center), true)
+                // Rudy: a next type of auth.codeTypeFragmentSms is the Rudy Authenticator bot
+                return (NSAttributedString(string: RudyAuthenticator.Strings(strings: strings).didNotGetCode, font: font, textColor: accentColor, paragraphAlignment: .center), true)
             case .none:
                 return (NSAttributedString(string: strings.Login_HaveNotReceivedCodeInternal, font: font, textColor: accentColor, paragraphAlignment: .center), true)
             }
@@ -125,7 +131,8 @@ public func authorizationNextOptionText(currentType: SentAuthorizationCodeType, 
             case .flashCall, .missedCall:
                 return (NSAttributedString(string: strings.Login_SendCodeViaFlashCall, font: font, textColor: accentColor, paragraphAlignment: .center), true)
             case .fragment:
-                return (NSAttributedString(string: strings.Login_GetCodeViaFragment, font: font, textColor: accentColor, paragraphAlignment: .center), true)
+                // Rudy: a next type of auth.codeTypeFragmentSms is the Rudy Authenticator bot
+                return (NSAttributedString(string: RudyAuthenticator.Strings(strings: strings).didNotGetCode, font: font, textColor: accentColor, paragraphAlignment: .center), true)
             case .none:
                 return (NSAttributedString(string: strings.Login_HaveNotReceivedCodeInternal, font: font, textColor: accentColor, paragraphAlignment: .center), true)
             }

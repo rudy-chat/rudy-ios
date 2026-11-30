@@ -87,6 +87,8 @@ final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextF
     var loginWithCode: ((String) -> Void)?
     var signInWithApple: (() -> Void)?
     var openFragment: ((String) -> Void)?
+    /// Rudy Authenticator, not-linked form: the user says the number is linked in the bot now
+    var checkRudyActivation: (() -> Void)?
     var present: (ViewController, Any?) -> Void = { _, _ in }
     
     var requestNextOption: (() -> Void)?
@@ -407,6 +409,26 @@ final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextF
         self.codeInputView.text = ""
     }
     
+    /// Rudy Authenticator: for the fragment code type with the bot's url, whether it is the not-linked form (true)
+    /// or the code is in the bot chat (false); nil for a real Fragment url or another code type.
+    private var rudyAuthenticatorIsActivation: Bool? {
+        guard case let .fragment(url, _) = self.codeType, RudyAuthenticator.isBotUrl(url) else {
+            return nil
+        }
+        return RudyAuthenticator.isActivationUrl(url)
+    }
+    
+    private func applyRudyActivationOption() {
+        guard self.rudyAuthenticatorIsActivation == true else {
+            return
+        }
+        let text = NSAttributedString(string: RudyAuthenticator.Strings(strings: self.strings).activatedContinue, font: Font.regular(16.0), textColor: self.theme.list.itemAccentColor, paragraphAlignment: .center)
+        self.nextOptionTitleNode.attributedText = text
+        self.nextOptionButtonNode.isUserInteractionEnabled = true
+        self.nextOptionButtonNode.accessibilityLabel = text.string
+        self.nextOptionButtonNode.accessibilityTraits = [.button]
+    }
+    
     func updateData(number: String, email: String?, codeType: SentAuthorizationCodeType, nextType: AuthorizationCodeNextType?, timeout: Int32?, appleSignInAllowed: Bool, previousCodeType: SentAuthorizationCodeType?, isPrevious: Bool) {
         self.codeType = codeType
         self.phoneNumber = number.replacingOccurrences(of: " ", with: "\u{00A0}").replacingOccurrences(of: "-", with: "\u{2011}")
@@ -454,6 +476,7 @@ final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextF
                         } else {
                             strongSelf.nextOptionButtonNode.accessibilityTraits = [.button, .notEnabled]
                         }
+                        strongSelf.applyRudyActivationOption()
                         if let layoutArguments = strongSelf.layoutArguments {
                             strongSelf.containerLayoutUpdated(layoutArguments.0, navigationBarHeight: layoutArguments.1, transition: .immediate)
                         }
@@ -495,6 +518,8 @@ final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextF
         } else {
             self.nextOptionButtonNode.accessibilityTraits = [.button, .notEnabled]
         }
+        
+        self.applyRudyActivationOption()
         
         self.nextOptionArrowNode.isHidden = previousCodeType == nil || !isPrevious
         
@@ -544,15 +569,25 @@ final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextF
             case .sms:
                 self.titleNode.attributedText = NSAttributedString(string: self.strings.Login_EnterCodeSMSTitle, font: Font.semibold(28.0), textColor: self.theme.list.itemPrimaryTextColor)
             case .fragment:
-                self.titleNode.attributedText = NSAttributedString(string: self.strings.Login_EnterCodeFragmentTitle, font: Font.semibold(28.0), textColor: self.theme.list.itemPrimaryTextColor)
-               
-                self.proceedNode.title = self.strings.Login_OpenFragment
-                self.proceedNode.updateTheme(SolidRoundedButtonTheme(backgroundColor: UIColor(rgb: 0x37475a), foregroundColor: .white))
-                self.proceedNode.isEnabled = true
-                
-                animationName = "IntroFragment"
-                animationPlaybackMode = .count(3)
-                self.proceedNode.animation = "anim_fragment"
+                if let isActivation = self.rudyAuthenticatorIsActivation {
+                    let rudyStrings = RudyAuthenticator.Strings(strings: self.strings)
+                    self.titleNode.attributedText = NSAttributedString(string: isActivation ? rudyStrings.activateTitle : rudyStrings.sentCodeTitle, font: Font.semibold(28.0), textColor: self.theme.list.itemPrimaryTextColor)
+                    
+                    self.proceedNode.title = isActivation ? rudyStrings.activateButton : rudyStrings.openBot
+                    self.proceedNode.updateTheme(SolidRoundedButtonTheme(theme: self.theme))
+                    self.proceedNode.isEnabled = true
+                    self.proceedNode.animation = nil
+                } else {
+                    self.titleNode.attributedText = NSAttributedString(string: self.strings.Login_EnterCodeFragmentTitle, font: Font.semibold(28.0), textColor: self.theme.list.itemPrimaryTextColor)
+                   
+                    self.proceedNode.title = self.strings.Login_OpenFragment
+                    self.proceedNode.updateTheme(SolidRoundedButtonTheme(backgroundColor: UIColor(rgb: 0x37475a), foregroundColor: .white))
+                    self.proceedNode.isEnabled = true
+                    
+                    animationName = "IntroFragment"
+                    animationPlaybackMode = .count(3)
+                    self.proceedNode.animation = "anim_fragment"
+                }
             case .word:
                 self.titleNode.attributedText = NSAttributedString(string: self.strings.Login_EnterWordTitle, font: Font.semibold(28.0), textColor: self.theme.list.itemPrimaryTextColor)
                 textFieldPlaceholder = self.strings.Login_EnterWordPlaceholder
@@ -758,6 +793,12 @@ final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextF
                 let inset: CGFloat = 24.0
                 if case .fragment = codeType {
                     self.proceedNode.isHidden = false
+                    if self.rudyAuthenticatorIsActivation == true {
+                        self.nextOptionButtonNode.isHidden = false
+                        items.append(AuthorizationLayoutItem(node: self.nextOptionButtonNode, size: nextOptionSize, spacingBefore: AuthorizationLayoutItemSpacing(weight: 0.0, maxValue: 0.0), spacingAfter: AuthorizationLayoutItemSpacing(weight: 0.0, maxValue: 0.0)))
+                    } else {
+                        self.nextOptionButtonNode.isHidden = true
+                    }
                     let buttonFrame = CGRect(origin: CGPoint(x: bottomBandMinX + floorToScreenPixels((bottomBandWidth - proceedSize.width) / 2.0), y: layout.size.height - insets.bottom - proceedSize.height - inset), size: proceedSize)
                     transition.updateFrame(node: self.proceedNode, frame: buttonFrame)
                 } else if self.appleSignInAllowed, let signInWithAppleButton = self.signInWithAppleButton {
@@ -1100,6 +1141,10 @@ final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextF
     }
     
     @objc func nextOptionNodePressed() {
+        if self.rudyAuthenticatorIsActivation == true {
+            self.checkRudyActivation?()
+            return
+        }
         self.requestAnotherOption?()
     }
     

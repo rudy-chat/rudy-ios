@@ -23,6 +23,8 @@ public final class AuthorizationSequenceCodeEntryController: ViewController {
     public var loginWithCode: ((String) -> Void)?
     public var signInWithApple: (() -> Void)?
     public var openFragment: ((String) -> Void)?
+    /// Rudy Authenticator, not-linked form: "I've activated it, continue"
+    public var checkRudyActivation: (() -> Void)?
     
     var reset: (() -> Void)?
     public var requestNextOption: (() -> Void)?
@@ -109,6 +111,10 @@ public final class AuthorizationSequenceCodeEntryController: ViewController {
         
         self.controllerNode.openFragment = { [weak self] url in
             self?.openFragment?(url)
+        }
+        
+        self.controllerNode.checkRudyActivation = { [weak self] in
+            self?.checkRudyActivation?()
         }
         
         self.controllerNode.requestNextOption = { [weak self] in

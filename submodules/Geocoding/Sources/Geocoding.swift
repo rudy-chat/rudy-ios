@@ -140,7 +140,7 @@ private func parsePhotonFeatures(_ data: Data) -> [PhotonFeature]? {
 }
 
 /// A Photon answer as the placemark CLGeocoder would give: the address parts as Apple names them.
-private final class PhotonPlacemark: MKPlacemark {
+private final class PhotonPlacemark: MKPlacemark, @unchecked Sendable {
     private let feature: PhotonFeature
     
     init(feature: PhotonFeature) {

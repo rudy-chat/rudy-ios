@@ -9,7 +9,7 @@ import CoreImage
 ///
 /// Deeper than the tiles go, a zoom-19 tile is cut and scaled up; in a dark theme the tiles' lightness is inverted
 /// with their hues kept.
-final class RudyMapTileOverlay: MKTileOverlay {
+final class RudyMapTileOverlay: MKTileOverlay, @unchecked Sendable {
     static let attribution = "© OpenStreetMap contributors"
 
     private static let urlTemplateString = "https://rudy.chat/tiles/{z}/{x}/{y}.png"
